@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Card, Glyph, MenuRow, SecondaryButton, SectionHeader } from '../AnchorUI';
 import type { DetailParts } from './ListScreens';
 import { useNav } from '../nav';
-import { counterDetail, counterFacts, counterReasons, counterSavings, counterUrges, longDate, monthName, formatClock, demoNow, shortDate } from '../../../content/seed';
+import { counterDetail, counterFacts, counterReasons, counterSavings, counterStreaks, counterUrges, longDate, longestPhrase, monthName, formatClock, demoNow, shortDate } from '../../../content/seed';
 
 const DAY_MS = 86_400_000;
-const TABS = ['Summary', 'Savings', 'Calendar', 'Urges', 'Reasons'];
+const TABS = ['Summary', 'Savings', 'Calendar', 'Urges', 'Reasons', 'Today'];
 
 /** The counter's rings: seconds on the outside, then progress toward the next milestone, with the counter's name in the middle. */
 function CounterRings({ seconds, dayProgress, name }: { seconds: number; dayProgress: number; name: string }) {
@@ -25,6 +25,8 @@ function CounterRings({ seconds, dayProgress, name }: { seconds: number; dayProg
 
 /** The six Summary pages, swiped sideways (or dragged with the mouse), with dots below. */
 function SummaryPager({ name, goTo }: { name: string; goTo: (tab: string) => void }) {
+  const nav = useNav();
+  const [showLongest, setShowLongest] = useState(false);
   const c = counterDetail(name);
   const f = counterFacts(name);
   const ref = useRef<HTMLDivElement>(null);
@@ -80,15 +82,35 @@ function SummaryPager({ name, goTo }: { name: string; goTo: (tab: string) => voi
       </Card>
     </>,
     <>
-      <div className="au-subheadline au-secondary au-center">Current run</div>
-      <Card>
-        <div className="au-sum au-sum-run">
-          <div className="au-sum-title">A run in progress</div>
-          <div className="au-caption au-secondary">Your longest run is hidden. Show it</div>
-          <button type="button" className="au-linkplain au-accent-text au-small">View streak history</button>
-          <div className="au-sumrows"><div className="au-sumrow"><span>Current start date</span><b>{shortDate(start)}</b></div></div>
-        </div>
-      </Card>
+      {(() => {
+        const streaks = counterStreaks(name);
+        const longestDays = Math.max(0, ...streaks.map((s) => Math.floor(s.length / DAY_MS)));
+        const isBest = f.days >= longestDays && f.days > 0;
+        const phrase = longestPhrase(streaks);
+        return (
+          <>
+            <div className="au-subheadline au-secondary au-center">{showLongest ? 'Streak record' : 'Current run'}</div>
+            <Card>
+              <div className="au-sum au-sum-run">
+                {showLongest ? (
+                  <>
+                    <div className="au-sum-title">{isBest ? 'Your longest yet' : 'A new streak'}</div>
+                    <div className="au-subheadline au-secondary">{isBest ? "That's your longest streak so far." : `Your best streak is still ${phrase}.`}</div>
+                    <div className="au-record"><div className="au-sumrow"><span>Personal best</span><b>{phrase}</b></div><div className="au-record-bar"><i style={{ width: `${Math.min(1, f.days / Math.max(longestDays, 1)) * 100}%` }} /></div></div>
+                  </>
+                ) : (
+                  <>
+                    <div className="au-sum-title">A run in progress</div>
+                    <div className="au-caption au-secondary">Your longest run is hidden. <button type="button" className="au-linkplain au-small" onClick={() => setShowLongest(true)}>Show it</button></div>
+                  </>
+                )}
+                <button type="button" className="au-linkplain au-accent-text au-small" onClick={() => nav.push(`streaks::${name}`)}>View streak history</button>
+                <div className="au-sumrows"><div className="au-sumrow"><span>Current start date</span><b>{shortDate(start)}</b></div></div>
+              </div>
+            </Card>
+          </>
+        );
+      })()}
     </>,
     <>
       <div className="au-subheadline au-secondary au-center">My streak is</div>
@@ -129,6 +151,7 @@ function SavingsTab({ name }: { name: string }) {
 }
 
 function CalendarTab({ name }: { name: string }) {
+  const nav = useNav();
   const f = counterFacts(name);
   const [offset, setOffset] = useState(0);
   if (!f) return null;
@@ -159,7 +182,7 @@ function CalendarTab({ name }: { name: string }) {
       </Card>
       <div className="au-center-row"><span className="au-cal-pill">{f.monthCount(base.getFullYear(), base.getMonth())} days this month</span></div>
       <div className="au-legend"><span><i className="au-dot-sage" />Day counted</span><span><i className="au-dot-ring" />Started again</span></div>
-      <Card><div className="au-listcard"><span className="au-primary-text"><Glyph name="doc.plaintext" size={20} weight={1.8} /></span><span className="au-body au-grow">Streaks</span><span className="au-tertiary"><Glyph name="chevron.right" size={20} weight={2.8} /></span></div></Card>
+      <Card onClick={() => nav.push(`streaks::${name}`)}><div className="au-listcard"><span className="au-primary-text"><Glyph name="doc.plaintext" size={20} weight={1.8} /></span><span className="au-body au-grow">Streaks</span><span className="au-tertiary"><Glyph name="chevron.right" size={20} weight={2.8} /></span></div></Card>
     </>
   );
 }
@@ -207,6 +230,19 @@ function ReasonsTab() {
   );
 }
 
+/** The tab strip scrolls sideways; the chosen tab is brought into view so you can always see which one it is. */
+function TabStrip({ tab, onTab }: { tab: string; onTab: (t: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = ref.current, chip = row?.querySelector<HTMLElement>('.au-tabchip-on');
+    if (!row || !chip) return;
+    const over = chip.offsetLeft + chip.offsetWidth - (row.scrollLeft + row.clientWidth - 16);
+    if (over > 0) row.scrollTo({ left: row.scrollLeft + over, behavior: 'smooth' });
+    else if (chip.offsetLeft - 16 < row.scrollLeft) row.scrollTo({ left: Math.max(0, chip.offsetLeft - 16), behavior: 'smooth' });
+  }, [tab]);
+  return <div className="au-tabsrow" ref={ref}>{TABS.map((t) => <button key={t} type="button" className={`au-tabchip${t === tab ? ' au-tabchip-on' : ''}`} onClick={() => onTab(t)}>{t}</button>)}</div>;
+}
+
 /** A counter's detail screen: a tab strip (Summary, Savings, Calendar, Urges, Reasons) over the page for the chosen tab. */
 export function useCounter(name?: string): DetailParts {
   const nav = useNav();
@@ -215,7 +251,7 @@ export function useCounter(name?: string): DetailParts {
   const summary = tab === 'Summary';
   return {
     title: c?.name ?? 'Counter', toolbar: { trailing: ['questionmark.circle', 'gearshape'] }, inset: summary ? 0 : 10,
-    pinned: <div className="au-tabsrow">{TABS.map((t) => <button key={t} type="button" className={`au-tabchip${t === tab ? ' au-tabchip-on' : ''}`} onClick={() => setTab(t)}>{t}</button>)}</div>,
+    pinned: <TabStrip tab={tab} onTab={setTab} />,
     body: !c ? null : (
       <>
         {tab === 'Summary' && (
@@ -232,6 +268,15 @@ export function useCounter(name?: string): DetailParts {
         {tab === 'Calendar' && <CalendarTab name={c.name} />}
         {tab === 'Urges' && <UrgesTab name={c.name} />}
         {tab === 'Reasons' && <ReasonsTab />}
+        {tab === 'Today' && (
+          <Card>
+            <div className="au-stack-4">
+              <button type="button" className="au-rowbtn" onClick={() => nav.push(`pledge::${c.name}`)}><MenuRow icon="hand.raised.fill" title="Today's pledge" subtitle="Who you're doing this for, and a moment to choose today" /></button>
+              <div className="au-divider" role="separator" />
+              <button type="button" className="au-rowbtn" onClick={() => nav.push(`review::${c.name}`)}><MenuRow icon="moon.stars.fill" title="Evening review" subtitle="A few optional words about today" tint="sage" /></button>
+            </div>
+          </Card>
+        )}
       </>
     ),
   };

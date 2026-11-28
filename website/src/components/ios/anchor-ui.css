@@ -543,3 +543,46 @@
 .au-urge-top { display: flex; justify-content: space-between; align-items: center; }
 .au-urge-time { font: 500 15px/20px var(--au-text); }
 .au-urge-chip { padding: 2px 9px; border-radius: 6px; background: rgb(120 120 128 / 0.14); font: 500 12px/16px var(--au-text); }
+
+/* ---- 56p: Today tab, Streaks, Times, pledge, evening review ---- */
+.au-tabsrow { position: relative; overflow-x: auto; scrollbar-width: none; }
+.au-tabsrow::-webkit-scrollbar { display: none; }
+.au-tabchip { flex: none; }
+.au-rowbtn { display: block; width: 100%; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.au-stack-4 { display: flex; flex-direction: column; gap: 4px; }
+.au-stack-12 { display: flex; flex-direction: column; gap: 12px; }
+.au-left { display: flex; justify-content: flex-start; }
+.au-title2 { font: 700 22px/28px var(--au-rounded); color: var(--au-primary); }
+.au-title3 { font: 400 20px/25px var(--au-rounded); color: var(--au-primary); }
+.au-footnote-s { font: 400 13px/18px var(--au-text); }
+.au-pledged { display: inline-flex; align-items: center; gap: 6px; font: 400 15px/20px var(--au-text); color: var(--anchor-sage); }
+.au-segpills { display: flex; gap: 8px; }
+.au-segpill { border: 0; border-radius: 999px; padding: 8px 16px; font: 500 15px/20px var(--au-rounded); color: var(--au-primary); background: rgb(120 120 128 / 0.12); cursor: pointer; }
+.au-segpill.on { background: color-mix(in srgb, var(--anchor-sage) 35%, transparent); }
+.au-streaklist { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.au-streakrow { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.au-streakhead { display: flex; align-items: center; gap: 6px; }
+.au-streakchip { padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--anchor-sage) 30%, transparent); font: 500 11px/14px var(--au-text); }
+.au-streakmeta { display: flex; align-items: center; gap: 4px; }
+.au-streakbar { height: 4px; }
+.au-streakbar i { display: block; height: 4px; border-radius: 2px; background: var(--anchor-sage); }
+.au-dotsline { display: inline-flex; gap: 3px; }
+.au-dotsline i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--anchor-accent) 80%, transparent); }
+.au-taptoedit { display: flex; align-items: center; gap: 8px; margin-top: 8px; width: 100%; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
+.au-record { align-self: stretch; margin-top: 6px; }
+.au-record .au-sumrow { padding: 0 0 6px; }
+.au-record-bar { height: 6px; border-radius: 3px; background: rgb(120 120 128 / 0.18); overflow: hidden; }
+.au-record-bar i { display: block; height: 100%; background: var(--anchor-sage); border-radius: 3px; }
+.au-screen[data-grouped] { --anchor-background: #f2f2f7; --form-card: #fff; }
+.au-screen[data-grouped][data-anchor-scheme="dark"] { --anchor-background: #000; --form-card: #1c1c1e; }
+.au-formintro { padding: 8px 20px 0; font: 400 12px/16px var(--au-text); color: var(--au-secondary); }
+.au-formhead-up { padding: 14px 20px 0; font: 400 13px/18px var(--au-text); color: var(--au-secondary); text-transform: uppercase; }
+.au-formcard-tight { padding: 0 16px; }
+.au-formtext-1 { display: block; width: 100%; box-sizing: border-box; min-height: 44px; padding: 11px 0; border: 0; outline: none; background: none; resize: none; font: 400 17px/22px var(--au-text); color: var(--au-primary); }
+.au-formtext-1::placeholder { color: var(--au-tertiary); }
+.au-sheet-medium { top: 50%; border-radius: 28px 28px 0 0; }
+.au-sheet-medium .au-formbar { height: 70px; padding-top: 22px; }
+.au-sheet-medium .au-formbar button { top: 14px; }
+.au-stepper { display: inline-flex; height: 32px; border-radius: 8px; background: rgb(120 120 128 / 0.12); overflow: hidden; }
+.au-stepper button { width: 47px; border: 0; background: none; font: 400 22px/28px var(--au-text); color: var(--au-primary); cursor: pointer; }
+.au-stepper button + button { border-left: 1px solid rgb(60 60 67 / 0.2); }

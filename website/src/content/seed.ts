@@ -658,7 +658,7 @@ export function counterFacts(name: string, now: Date = demoNow()) {
     for (let d = new Date(r.start); d <= last; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) covered.add(dayKey(d));
     if (r.end) fresh.add(dayKey(r.end));
   }
-  const counted = (d: Date) => covered.has(dayKey(d)) && !(fresh.has(dayKey(d)) && !runs.some((r) => dayKey(r.start) === dayKey(d)));
+  const counted = (d: Date) => covered.has(dayKey(d)) && !fresh.has(dayKey(d));
   const home = recoveryHome(now).find((x) => x.name === name);
   const days = home?.days ?? 0, total = home?.total ?? 0;
   let weekends = 0;
@@ -727,3 +727,40 @@ export function counterReasons() {
 /** The check-in's optional questions, read from the Swift into the seed JSON by sync-seed. */
 export type CheckInQuestion = { text: string; detail: string; starters: string[]; mood: string };
 export const checkInQuestions = (): CheckInQuestion[] => ((raw as unknown as { checkIn: { prompts: (CheckInQuestion & { isSleep: boolean })[] } }).checkIn.prompts).filter((p) => !p.isSleep).slice(0, 5);
+
+// ---- Streaks, Times, and the Streak record page ----
+export type StreakRow = { start: Date; end: Date | null; isCurrent: boolean; length: number; text: string };
+const wholeDaysBetween = (a: Date, b: Date) => Math.max(0, Math.floor((b.getTime() - a.getTime()) / DAY));
+/** "4 day streak", "23 hour streak" or "12 minute streak", as RecoveryStreak.lengthText writes it. */
+function streakText(ms: number): string {
+  const days = Math.floor(ms / DAY);
+  if (days >= 1) return `${days} day streak`;
+  const hours = Math.floor(ms / 3_600_000);
+  return hours >= 1 ? `${hours} hour streak` : `${Math.floor(ms / 60_000)} minute streak`;
+}
+/** Each run is a streak, in the order the runs are stored. Lengths are measured to now (or to the end of a finished run). */
+export function counterStreaks(name: string, now: Date = demoNow()): StreakRow[] {
+  const c = rows('RecoveryCounter').find((x) => x.name === name);
+  return ((c?.runs ?? []) as Row[]).map((r) => {
+    const start = resolveDate(r.start, now) ?? now, end = r.end ? resolveDate(r.end, now) : null;
+    const length = Math.max(0, (end ?? now).getTime() - start.getTime());
+    return { start, end, isCurrent: !r.end, length, text: streakText(length) };
+  });
+}
+/** The longest streak "in its largest sensible unit" (ElapsedFormat.phrase): "39 days", "5 hours", or "just started". */
+export function longestPhrase(streaks: StreakRow[]): string {
+  if (streaks.length === 0) return 'just started';
+  const best = streaks.reduce((a, b) => (b.length > a.length ? b : a));
+  const d = Math.floor(best.length / DAY), h = Math.floor((best.length % DAY) / 3_600_000), m = Math.floor((best.length % 3_600_000) / 60_000);
+  if (d < 1 && h < 1 && m < 1) return 'just started';
+  if (d >= 1) return `${d} ${d === 1 ? 'day' : 'days'}`;
+  if (h >= 1) return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+  return `${m} ${m === 1 ? 'minute' : 'minutes'}`;
+}
+/** The Times list: days a slip happened, newest first, and the typical day before tracking began. */
+export function counterSlips(name: string, now: Date = demoNow()) {
+  const c = rows('RecoveryCounter').find((x) => x.name === name);
+  const list = rows('RecoveryDayEntry').filter((e) => c && idOf(e.counterID) === c._id && Number(e.slipTimes ?? 0) > 0).map((e) => ({ day: resolveDate(e.day, now) ?? now, times: Number(e.slipTimes) })).sort((a, b) => b.day.getTime() - a.day.getTime());
+  return { days: list, prior: Number(c?.priorTimesPerDay ?? 0) };
+}
+export const numericDate = (d: Date) => new Intl.DateTimeFormat('en-AU', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(d);

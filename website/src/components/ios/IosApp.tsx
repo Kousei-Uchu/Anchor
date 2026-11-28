@@ -9,11 +9,13 @@ import { useJournalTab } from './tabs/JournalTab';
 import { useAffirmations, useContacts, useDeEscalation, useGrounding, type DetailParts } from './screens/ListScreens';
 import { useRecovery, useTasks } from './screens/TasksRecoveryScreens';
 import { useCounter } from './screens/CounterScreens';
+import { usePledge, useReview, useStreaks } from './screens/StreaksScreens';
 import { useAfterSession, useBridgeDraft, useLoopDiagram, usePrep } from './screens/BridgeScreens';
 import CheckInSheet from './sheets/CheckInSheet';
 import GroundingToolSheet from './sheets/GroundingToolSheet';
 import GroundingRunner from './sheets/GroundingRunner';
 import LogUrgeSheet from './sheets/LogUrgeSheet';
+import PriorTimesSheet from './sheets/PriorTimesSheet';
 import { useBoundaries, useFeedbackLoops, useFutureNotes, useMessageLog, usePeople, usePersonalGoals, useSafetyPlan, useSupportCalendar, useUnsentDrafts } from './screens/MoreScreens';
 
 /**
@@ -34,11 +36,11 @@ const DETAILS: Record<string, (arg?: string) => DetailParts> = {
   contacts: useContacts, grounding: useGrounding, deescalation: useDeEscalation, affirmations: useAffirmations,
   people: usePeople, future: useFutureNotes, goals: usePersonalGoals, diagrams: useFeedbackLoops,
   boundaries: useBoundaries, calendar: useSupportCalendar, messages: useMessageLog, safety: useSafetyPlan,
-  tasks: useTasks, recovery: useRecovery, prep: usePrep, after: useAfterSession, raise: useBridgeDraft, drafts: useUnsentDrafts, loop: useLoopDiagram, counter: useCounter,
+  tasks: useTasks, recovery: useRecovery, prep: usePrep, after: useAfterSession, raise: useBridgeDraft, drafts: useUnsentDrafts, loop: useLoopDiagram, counter: useCounter, pledge: usePledge, review: useReview, streaks: useStreaks,
 };
 
 /** Sheets shown over the whole app, by the name a screen passes to nav.present(). */
-const SHEETS: Record<string, (p: { scheme: 'light' | 'dark'; onClose: () => void; arg?: string }) => ReactNode> = { checkin: CheckInSheet, edittool: GroundingToolSheet, runtool: GroundingRunner, logurge: LogUrgeSheet };
+const SHEETS: Record<string, (p: { scheme: 'light' | 'dark'; onClose: () => void; arg?: string }) => ReactNode> = { checkin: CheckInSheet, edittool: GroundingToolSheet, runtool: GroundingRunner, logurge: LogUrgeSheet, prior: PriorTimesSheet };
 const nameOf = (id: string) => id.split('::')[0];
 const argOf = (id: string) => id.split('::').slice(1).join('::') || undefined;
 
@@ -52,7 +54,7 @@ function ActiveTab({ tab, scheme, full, onTab }: Common & { tab: string }) {
 
 function DetailView({ id, tab, onBack, scheme, full, onTab }: Common & { id: string; tab: string; onBack: () => void }) {
   const d = DETAILS[nameOf(id)](argOf(id));
-  return <AnchorScreen title={d.title} tab={tab} onTab={onTab} onBack={onBack} toolbar={d.toolbar} inset={d.inset} pinned={d.pinned} bottomBar={d.bottomBar} scheme={scheme} full={full}>{d.body}</AnchorScreen>;
+  return <AnchorScreen title={d.title} tab={tab} onTab={onTab} onBack={onBack} toolbar={d.toolbar} inset={d.inset} pinned={d.pinned} bottomBar={d.bottomBar} grouped={d.grouped} scheme={scheme} full={full}>{d.body}</AnchorScreen>;
 }
 
 /** The app. By default you tap around. Pass `controlledTab` (and `scrollTo`, `locked`) to drive it from outside, as the intro on the home page does. */

@@ -88,6 +88,7 @@ const GLYPHS: Record<string, (w: number) => ReactNode> = {
   'list.bullet.clipboard.fill': () => <path fill={F} fillRule="evenodd" d="M9 2.5h6a1 1 0 0 1 1 1V4.5h1.5A2.5 2.5 0 0 1 20 7v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5V7a2.5 2.5 0 0 1 2.5-2.5H8V3.5a1 1 0 0 1 1-1zM8 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3.5.2v1.6h5v-1.6zM8 15a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3.5.2v1.6h5v-1.6z" />,
   'text.bubble.fill': () => <path fill={F} fillRule="evenodd" d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v9a2.5 2.5 0 0 1-2.5 2.5h-6.5L7 21.5v-4H5A2.5 2.5 0 0 1 2.5 15V6A2.5 2.5 0 0 1 5 3.5zM7.5 8v1.5h9V8zm0 3.5V13h6v-1.5z" />,
   'star.fill': () => <path fill={F} d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.3L12 16.7l-5.6 3.2 1.3-6.3L3 9.3l6.3-.7z" />,
+  'moon.stars.fill': () => <g fill={F}><path d="M18.5 14.6A8 8 0 0 1 9.4 5.5 8 8 0 1 0 18.5 14.6z" /><path d="M16.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" /></g>,
   'circle.fill': () => <circle cx="12" cy="12" r="6" fill={F} />,
   checkmark: (w) => <path fill="none" stroke={F} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" d="M5 12.5l4.5 4.5L19 7.5" />,
   waveform: (w) => <path fill="none" stroke={F} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" d="M3 12h2l1.5-5 2.5 11 2.5-14 2.5 15 2-9 1.5 2H21" />,
@@ -133,7 +134,7 @@ export function MascotFace({ tone = 'accent' }: { tone?: MascotTone }) {
 }
 
 /** The 440 x 956 pt Pro Max screen: status bar, help button, large title, scrolling cards 16 apart, floating tab bar. */
-export type Toolbar = { leading?: string[]; trailing?: string[] };
+export type Toolbar = { leading?: string[]; trailing?: string[]; taps?: Record<string, () => void> };
 
 /** The inline title of a pushed screen. iOS centres it on the screen when it fits clear of the buttons, and otherwise moves it next to the back button. */
 function DetailTitle({ title, trailing }: { title: string; trailing: string[] }) {
@@ -157,14 +158,14 @@ function DetailTitle({ title, trailing }: { title: string; trailing: string[] })
 }
 const PLAIN_TOOLBAR = new Set(['ellipsis']);
 
-function ToolbarGroup({ names, side, detail = false }: { names: string[]; side: 'leading' | 'trailing'; detail?: boolean }) {
+function ToolbarGroup({ names, side, detail = false, taps }: { names: string[]; side: 'leading' | 'trailing'; detail?: boolean; taps?: Record<string, () => void> }) {
   if (names.length === 0) return null;
   return (
     <div className={`au-toolbar au-toolbar-${side}${detail ? ' au-toolbar-detail' : ''}`}>
       {names.map((n) => n.startsWith('text:')
-        ? <button key={n} type="button" className="au-toolbar-btn au-toolbar-text">{n.slice(5)}</button>
+        ? <button key={n} type="button" className="au-toolbar-btn au-toolbar-text" onClick={taps?.[n]}>{n.slice(5)}</button>
         : (
-          <button key={n} type="button" className={`au-toolbar-btn${PLAIN_TOOLBAR.has(n) ? ' au-toolbar-plain' : ''}`} aria-label={n === 'questionmark.circle' ? 'Help for this screen' : n === 'gearshape' ? 'Settings' : n === 'square.and.pencil' ? 'New entry' : n === 'plus' ? 'Add' : 'More'}>
+          <button key={n} type="button" onClick={taps?.[n]} className={`au-toolbar-btn${PLAIN_TOOLBAR.has(n) ? ' au-toolbar-plain' : ''}`} aria-label={n === 'questionmark.circle' ? 'Help for this screen' : n === 'gearshape' ? 'Settings' : n === 'square.and.pencil' ? 'New entry' : n === 'plus' ? 'Add' : 'More'}>
             <Glyph name={n} size={n === 'plus' ? 20 : 22} weight={n === 'plus' ? 2.2 : 1.8} />
           </button>
         ))}
@@ -174,7 +175,7 @@ function ToolbarGroup({ names, side, detail = false }: { names: string[]; side: 
 
 /** The 440 x 956 pt Pro Max screen: status bar, toolbar buttons, large title, scrolling cards 16 apart, floating tab bar.
  *  With `pinned`, the title and that content stay fixed and only what follows scrolls (the Journal tab does this). */
-export function AnchorScreen({ title, tab, onTab, onBack, toolbar = { trailing: ['questionmark.circle'] }, pinned, bottomBar, inset = 16, scheme = 'light', full = false, children }: { title: string; tab: string; onTab?: (tab: string) => void; onBack?: () => void; toolbar?: Toolbar; pinned?: ReactNode; bottomBar?: ReactNode; inset?: number; scheme?: 'light' | 'dark'; full?: boolean; children: ReactNode }) {
+export function AnchorScreen({ title, tab, onTab, onBack, toolbar = { trailing: ['questionmark.circle'] }, pinned, bottomBar, inset = 16, scheme = 'light', full = false, grouped = false, children }: { grouped?: boolean; title: string; tab: string; onTab?: (tab: string) => void; onBack?: () => void; toolbar?: Toolbar; pinned?: ReactNode; bottomBar?: ReactNode; inset?: number; scheme?: 'light' | 'dark'; full?: boolean; children: ReactNode }) {
   const detail = !!onBack;
   const [collapsed, setCollapsed] = useState(false);
   const header = (
@@ -187,7 +188,7 @@ export function AnchorScreen({ title, tab, onTab, onBack, toolbar = { trailing: 
     )
   );
   return (
-    <div className="au-screen" data-anchor-scheme={scheme} data-full={full ? '' : undefined} data-pinned={pinned && !full ? '' : undefined}>
+    <div className="au-screen" data-anchor-scheme={scheme} data-full={full ? '' : undefined} data-grouped={grouped ? '' : undefined} data-pinned={pinned && !full ? '' : undefined}>
       {pinned && !full ? (
         <div className="au-pinned">
           <div className="au-fixed">{header}</div>
@@ -204,9 +205,9 @@ export function AnchorScreen({ title, tab, onTab, onBack, toolbar = { trailing: 
       <StatusBar />
       {detail
         ? <button type="button" className="au-toolbar au-toolbar-leading au-back" aria-label="Back" onClick={onBack}><Glyph name="chevron.left" size={24} weight={2.4} /></button>
-        : <ToolbarGroup names={toolbar.leading ?? []} side="leading" />}
+        : <ToolbarGroup names={toolbar.leading ?? []} side="leading" taps={toolbar.taps} />}
       {detail && <DetailTitle title={title} trailing={toolbar.trailing ?? []} />}
-      <ToolbarGroup names={toolbar.trailing ?? []} side="trailing" detail={detail} />
+      <ToolbarGroup names={toolbar.trailing ?? []} side="trailing" detail={detail} taps={toolbar.taps} />
       {bottomBar && <div className="au-bottombar">{bottomBar}</div>}
       <nav className="au-tabbar" aria-label="Tabs">
         {TABS.map(([name, icon]) => (

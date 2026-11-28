@@ -84,6 +84,15 @@ final class DemoCaptureTests: XCTestCase {
         ("counter-urges", ["Plan", "Recovery", "Energy drinks", "Urges"]),
         ("counter-reasons", ["Plan", "Recovery", "Energy drinks", "Reasons"]),
         ("counter-logurge", ["Plan", "Recovery", "Energy drinks", "Log urge"]),
+        // The counter's Today tab, the pledge and review, and the streak history.
+        ("counter-today", ["Plan", "Recovery", "Energy drinks", "Today"]),
+        ("counter-pledge", ["Plan", "Recovery", "Energy drinks", "Today", "Today's pledge"]),
+        ("counter-pledged", ["Plan", "Recovery", "Energy drinks", "Today", "Today's pledge", "I'm in for today"]),
+        ("counter-review", ["Plan", "Recovery", "Energy drinks", "Today", "Evening review"]),
+        ("counter-streaks", ["Plan", "Recovery", "Energy drinks", "Calendar", "Streaks"]),
+        ("counter-times", ["Plan", "Recovery", "Energy drinks", "Calendar", "Streaks", "Times"]),
+        ("counter-prior", ["Plan", "Recovery", "Energy drinks", "Calendar", "Streaks", "Times", "Before tracking"]),
+        ("counter-longest", ["Plan", "Recovery", "Energy drinks", "@swipeLeft", "@swipeLeft", "@swipeLeft", "Show it"]),
     ]
     // END SCREENS
 
