@@ -7,10 +7,13 @@ import BridgeTab from './tabs/BridgeTab';
 import ThreadTab from './tabs/ThreadTab';
 import { useJournalTab } from './tabs/JournalTab';
 import { useAffirmations, useContacts, useDeEscalation, useGrounding, type DetailParts } from './screens/ListScreens';
-import { useCounter, useRecovery, useTasks } from './screens/TasksRecoveryScreens';
+import { useRecovery, useTasks } from './screens/TasksRecoveryScreens';
+import { useCounter } from './screens/CounterScreens';
 import { useAfterSession, useBridgeDraft, useLoopDiagram, usePrep } from './screens/BridgeScreens';
 import CheckInSheet from './sheets/CheckInSheet';
 import GroundingToolSheet from './sheets/GroundingToolSheet';
+import GroundingRunner from './sheets/GroundingRunner';
+import LogUrgeSheet from './sheets/LogUrgeSheet';
 import { useBoundaries, useFeedbackLoops, useFutureNotes, useMessageLog, usePeople, usePersonalGoals, useSafetyPlan, useSupportCalendar, useUnsentDrafts } from './screens/MoreScreens';
 
 /**
@@ -35,7 +38,7 @@ const DETAILS: Record<string, (arg?: string) => DetailParts> = {
 };
 
 /** Sheets shown over the whole app, by the name a screen passes to nav.present(). */
-const SHEETS: Record<string, (p: { scheme: 'light' | 'dark'; onClose: () => void; arg?: string }) => ReactNode> = { checkin: CheckInSheet, edittool: GroundingToolSheet };
+const SHEETS: Record<string, (p: { scheme: 'light' | 'dark'; onClose: () => void; arg?: string }) => ReactNode> = { checkin: CheckInSheet, edittool: GroundingToolSheet, runtool: GroundingRunner, logurge: LogUrgeSheet };
 const nameOf = (id: string) => id.split('::')[0];
 const argOf = (id: string) => id.split('::').slice(1).join('::') || undefined;
 

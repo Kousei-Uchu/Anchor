@@ -87,6 +87,7 @@ const GLYPHS: Record<string, (w: number) => ReactNode> = {
   'doc.plaintext': (w) => <g fill="none" stroke={F} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M14 3v5h5M8 13h8M8 17h6" /></g>,
   'list.bullet.clipboard.fill': () => <path fill={F} fillRule="evenodd" d="M9 2.5h6a1 1 0 0 1 1 1V4.5h1.5A2.5 2.5 0 0 1 20 7v12.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5V7a2.5 2.5 0 0 1 2.5-2.5H8V3.5a1 1 0 0 1 1-1zM8 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3.5.2v1.6h5v-1.6zM8 15a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3.5.2v1.6h5v-1.6z" />,
   'text.bubble.fill': () => <path fill={F} fillRule="evenodd" d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v9a2.5 2.5 0 0 1-2.5 2.5h-6.5L7 21.5v-4H5A2.5 2.5 0 0 1 2.5 15V6A2.5 2.5 0 0 1 5 3.5zM7.5 8v1.5h9V8zm0 3.5V13h6v-1.5z" />,
+  'star.fill': () => <path fill={F} d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.3L12 16.7l-5.6 3.2 1.3-6.3L3 9.3l6.3-.7z" />,
   'circle.fill': () => <circle cx="12" cy="12" r="6" fill={F} />,
   checkmark: (w) => <path fill="none" stroke={F} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" d="M5 12.5l4.5 4.5L19 7.5" />,
   waveform: (w) => <path fill="none" stroke={F} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" d="M3 12h2l1.5-5 2.5 11 2.5-14 2.5 15 2-9 1.5 2H21" />,
@@ -110,6 +111,26 @@ export function Glyph({ name, size = 16, weight = 2, className = '' }: { name: s
 }
 
 const TABS: [string, string][] = [['Now', 'sun.max.fill'], ['Plan', 'map.fill'], ['Journal', 'pencil.and.outline'], ['Bridge', 'arrow.left.arrow.right'], ['Thread', 'bubble.left.and.bubble.right.fill']];
+
+/** The iOS status bar: time and signal, Wi-Fi and battery. */
+export function StatusBar() {
+  return (
+    <div className="au-status">
+    <span className="au-status-time">9:41</span>
+    <span className="au-status-right">
+      <svg width="22" height="14" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+      <svg width="21" height="15" viewBox="0 0 17 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.5 4.5a10 10 0 0 1 14 0M4 7.2a6.5 6.5 0 0 1 9 0" /><circle cx="8.5" cy="10" r="1" fill="currentColor" /></svg>
+      <svg width="34" height="20" viewBox="0 0 27 18" className="au-battery"><g fill="none"><rect x="1" y="3" width="22" height="12" rx="3.5" stroke="currentColor" strokeOpacity=".4" /><rect x="3" y="5" width="18" height="8" rx="2" fill="#34c759" /></g></svg>
+    </span>
+  </div>
+  );
+}
+
+/** The mascot's face on its own: accent, sage, or the softer accent used on a quiet day. */
+export type MascotTone = 'accent' | 'sage' | 'soft';
+export function MascotFace({ tone = 'accent' }: { tone?: MascotTone }) {
+  return <div className={`au-mascot${tone === 'sage' ? ' au-mascot-sage' : tone === 'soft' ? ' au-mascot-soft' : ''}`}><span className="au-eyes"><i /><i /></span></div>;
+}
 
 /** The 440 x 956 pt Pro Max screen: status bar, help button, large title, scrolling cards 16 apart, floating tab bar. */
 export type Toolbar = { leading?: string[]; trailing?: string[] };
@@ -180,14 +201,7 @@ export function AnchorScreen({ title, tab, onTab, onBack, toolbar = { trailing: 
       )}
       {!(pinned && !full) && !detail && <div className="au-navbar" data-on={collapsed && !full ? '' : undefined}><span>{title}</span></div>}
       {detail && <div className="au-navbar au-navbar-detail" data-on={collapsed && !full ? '' : undefined} />}
-      <div className="au-status">
-        <span className="au-status-time">9:41</span>
-        <span className="au-status-right">
-          <svg width="22" height="14" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
-          <svg width="21" height="15" viewBox="0 0 17 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M1.5 4.5a10 10 0 0 1 14 0M4 7.2a6.5 6.5 0 0 1 9 0" /><circle cx="8.5" cy="10" r="1" fill="currentColor" /></svg>
-          <svg width="34" height="20" viewBox="0 0 27 18" className="au-battery"><g fill="none"><rect x="1" y="3" width="22" height="12" rx="3.5" stroke="currentColor" strokeOpacity=".4" /><rect x="3" y="5" width="18" height="8" rx="2" fill="#34c759" /></g></svg>
-        </span>
-      </div>
+      <StatusBar />
       {detail
         ? <button type="button" className="au-toolbar au-toolbar-leading au-back" aria-label="Back" onClick={onBack}><Glyph name="chevron.left" size={24} weight={2.4} /></button>
         : <ToolbarGroup names={toolbar.leading ?? []} side="leading" />}
@@ -328,9 +342,9 @@ export function ShortcutRow({ icon, title, onClick }: { icon: string; title: str
 }
 
 /** GroundingToolRow */
-export function ToolRow({ title, icon = 'list.number' }: { title: string; icon?: string }) {
+export function ToolRow({ title, icon = 'list.number', onClick }: { title: string; icon?: string; onClick?: () => void }) {
   return (
-    <button type="button" className="au-tool-row" style={tintStyle('sage')}>
+    <button type="button" className="au-tool-row" style={tintStyle('sage')} onClick={onClick}>
       <span className="au-tool-icon"><Glyph name={icon} size={20} weight={2} /></span>
       <span className="au-subheadline au-grow">{title}</span>
       <span className="au-tertiary"><Glyph name="chevron.right" size={19} weight={2.6} /></span>

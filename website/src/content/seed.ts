@@ -631,3 +631,99 @@ export function groundingToolDetail(title: string) {
   const windows = (t.relevantTimeWindows ?? []).map((w: unknown) => enumOf(w));
   return { title: String(t.title), steps: String(t.steps ?? ''), deepLink: enumOf(t.kind) === 'deepLink', windows };
 }
+
+// ---- The counter's pages (RecoverySummaryTab, RecoveryCounterDetailView, RecoveryCalendarTab, RecoveryUrgesTab) ----
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const longDate = (d: Date) => `${d.getDate()} ${FULL_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+export const monthName = (year: number, month: number) => `${FULL_MONTHS[month]} ${year}`;
+/** "10:59am", the way the urge list writes a time. */
+export const urgeTime = (d: Date) => `${d.getHours() % 12 === 0 ? 12 : d.getHours() % 12}:${String(d.getMinutes()).padStart(2, '0')}${d.getHours() < 12 ? 'am' : 'pm'}`;
+const dayKey = (d: Date) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+
+export type CounterCell = { day: number | null; state: 'outside' | 'future' | 'sober' | 'slip' | 'today' };
+
+/**
+ * The counter's timeline. A day is covered if any run includes it. The last day of a run that ended is the "started again" day:
+ * drawn as a ring and not counted. Month counts and whole weekends use only counted days, and a weekend counts once its Sunday is before today.
+ */
+export function counterFacts(name: string, now: Date = demoNow()) {
+  const c = rows('RecoveryCounter').find((x) => x.name === name);
+  if (!c) return null;
+  const today = startOfDay(now);
+  const runs = ((c.runs ?? []) as Row[]).map((r) => ({ start: startOfDay(resolveDate(r.start, now) ?? today), end: r.end ? startOfDay(resolveDate(r.end, now) ?? today) : null })).sort((a, b) => a.start.getTime() - b.start.getTime());
+  const covered = new Set<number>(), fresh = new Set<number>();
+  for (const r of runs) {
+    const last = r.end ?? today;
+    for (let d = new Date(r.start); d <= last; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) covered.add(dayKey(d));
+    if (r.end) fresh.add(dayKey(r.end));
+  }
+  const counted = (d: Date) => covered.has(dayKey(d)) && !(fresh.has(dayKey(d)) && !runs.some((r) => dayKey(r.start) === dayKey(d)));
+  const home = recoveryHome(now).find((x) => x.name === name);
+  const days = home?.days ?? 0, total = home?.total ?? 0;
+  let weekends = 0;
+  for (let d = new Date(runs[0]?.start ?? today); d < today; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+    if (d.getDay() !== 6) continue;
+    const sun = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    if (sun < today && counted(d) && counted(sun)) weekends++;
+  }
+  const monthCells = (year: number, month: number): CounterCell[] => {
+    const lead = (new Date(year, month, 1).getDay() + 6) % 7;
+    const count = new Date(year, month + 1, 0).getDate();
+    const rowsNeeded = Math.ceil((lead + count) / 7);
+    return Array.from({ length: rowsNeeded * 7 }, (_, i) => {
+      const day = i - lead + 1;
+      if (day < 1 || day > count) return { day: null, state: 'outside' as const };
+      const d = new Date(year, month, day);
+      const state = dayKey(d) === dayKey(today) && counted(d) ? 'today' : fresh.has(dayKey(d)) && !counted(d) ? 'slip' : counted(d) ? 'sober' : 'future';
+      return { day, state };
+    });
+  };
+  const monthCount = (year: number, month: number) => monthCells(year, month).filter((x) => x.state === 'sober' || x.state === 'today').length;
+  return {
+    name: String(c.name), days, total, today, weekends, freshStarts: fresh.size, firstStarted: runs[0]?.start ?? today,
+    currentStart: ((c.runs ?? []) as Row[]).map((r) => (r.end ? null : resolveDate(r.start, now))).find(Boolean) ?? null,
+    monthCells, monthCount,
+  };
+}
+
+/** The Savings tab: amount per day worked out from the counter's setting, then a week (x7), month (x30.4375) and year (x365). */
+export function counterSavings(name: string, now: Date = demoNow()) {
+  const c = rows('RecoveryCounter').find((x) => x.name === name);
+  const home = recoveryHome(now).find((x) => x.name === name);
+  if (!c || !home || !c.savingsAmount) return null;
+  const per: Record<string, number> = { day: 1, week: 7, month: 30.4375, year: 365 };
+  const daily = Number(c.savingsAmount) / (per[enumOf(c.savingsPeriod)] ?? 1);
+  const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return { total: money(daily * home.total), over: `Over ${home.total} ${home.total === 1 ? 'day' : 'days'}`, rows: [['Each day', money(daily)], ['Each week', money(daily * 7)], ['Each month', money(daily * 30.4375)], ['Each year', money(daily * 365)]] as [string, string][] };
+}
+
+/** The Urges tab: counts, a 14 day chart (oldest first), and the urges grouped by day, newest first. */
+export function counterUrges(name: string, now: Date = demoNow()) {
+  const c = rows('RecoveryCounter').find((x) => x.name === name);
+  if (!c) return null;
+  const today = startOfDay(now);
+  const list = rows('RecoveryUrge').filter((u) => idOf(u.counterID) === c._id).map((u) => ({ date: resolveDate(u.date, now) ?? now, strength: enumOf(u.strength), note: u.note ? String(u.note) : '' })).sort((a, b) => b.date.getTime() - a.date.getTime());
+  const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
+  const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+  const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const chart = Array.from({ length: 14 }, (_, i) => { const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (13 - i)); return list.filter((u) => dayKey(u.date) === dayKey(d)).length; });
+  const groups: { heading: string; items: { time: string; strength: string; note: string }[] }[] = [];
+  for (const u of list) {
+    const heading = `${WEEKDAYS[u.date.getDay()]} ${u.date.getDate()} ${monthShort(u.date)}`;
+    let g = groups.find((x) => x.heading === heading);
+    if (!g) { g = { heading, items: [] }; groups.push(g); }
+    g.items.push({ time: urgeTime(u.date), strength: title(u.strength), note: u.note });
+  }
+  return { week: list.filter((u) => u.date >= weekStart).length, month: list.filter((u) => u.date >= monthStart).length, all: list.length, chart, groups };
+}
+
+/** The Reasons tab: people first, then reasons, each in their saved order. */
+export function counterReasons() {
+  const pick = (kind: string) => rows('RecoveryMotivation').filter((m) => enumOf(m.kind) === kind).sort((a, b) => Number(a.sortOrder) - Number(b.sortOrder)).map((m) => String(m.text));
+  return { people: pick('person'), reasons: pick('reason') };
+}
+
+/** The check-in's optional questions, read from the Swift into the seed JSON by sync-seed. */
+export type CheckInQuestion = { text: string; detail: string; starters: string[]; mood: string };
+export const checkInQuestions = (): CheckInQuestion[] => ((raw as unknown as { checkIn: { prompts: (CheckInQuestion & { isSleep: boolean })[] } }).checkIn.prompts).filter((p) => !p.isSleep).slice(0, 5);

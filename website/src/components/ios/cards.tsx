@@ -84,10 +84,11 @@ export function DecisionPresetsCard() {
 
 /** GroundingToolsView */
 export function GroundingTools() {
+  const nav = useNav();
   return (
     <div className="au-stack-10">
       <SectionHeader icon="leaf.fill" title="Grounding tools" tint="sage" />
-      <div className="au-stack-8">{groundingTools().map((t) => <ToolRow key={t} title={t} />)}</div>
+      <div className="au-stack-8">{groundingTools().map((t) => <ToolRow key={t} title={t} onClick={() => nav.present(`runtool::${t}`)} />)}</div>
     </div>
   );
 }

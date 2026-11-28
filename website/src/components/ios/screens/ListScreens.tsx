@@ -48,7 +48,7 @@ export function useGrounding(): DetailParts {
     body: (
       <>
         {groundingToolRows().map((t) => (
-          <ListCard key={t.title} tint="sage" onClick={() => nav.present(`edittool::${t.title}`)} accessory={t.hasSteps ? <span className="au-play"><Glyph name="play.circle.fill" size={32} /></span> : undefined}>
+          <ListCard key={t.title} tint="sage" onClick={() => nav.present(`edittool::${t.title}`)} accessory={t.hasSteps ? <button type="button" className="au-play" aria-label={`Run ${t.title}`} onClick={(e) => { e.stopPropagation(); nav.present(`runtool::${t.title}`); }}><Glyph name="play.circle.fill" size={32} /></button> : undefined}>
             <div className="au-row-top">
               <span className="au-headline au-grow">{t.title}</span>
               <span className="au-caption au-secondary au-label-plain"><Glyph name={t.kindLabel === 'Steps' ? 'list.number' : 'play.fill'} size={18} />{t.kindLabel}</span>
