@@ -52,8 +52,8 @@ struct RecoveryCalendarTab: View {
                         }
                     }
                 }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
     }
 
