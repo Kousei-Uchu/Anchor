@@ -98,8 +98,8 @@ struct MascotCharacterView: View {
             }
             .offset(y: -4)
 
-            // Small anchor glyph "chest mark"
-            Image(systemName: "anchor")
+            // Small wave glyph "chest mark" (there is no "anchor" in the system symbol set)
+            Image(systemName: "water.waves")
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(.white.opacity(0.85))
                 .offset(y: 16)

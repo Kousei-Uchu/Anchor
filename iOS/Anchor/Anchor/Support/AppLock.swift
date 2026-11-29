@@ -358,7 +358,10 @@ enum ShowcaseMode {
 
     /// Showcase mode can only be turned on where there is a way back out: Face ID, Touch ID or a
     /// phone passcode.
-    static var canTurnOn: Bool { AppLock.shared.canAuthenticate() }
+    static var canTurnOn: Bool {
+        var error: NSError?
+        return LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: &error)
+    }
 
     /// The phone's own Face ID or passcode, asked directly. It does not depend on Anchor's lock
     /// setting, which is not asked for while showcase mode is on, so it cannot be turned off by that.
