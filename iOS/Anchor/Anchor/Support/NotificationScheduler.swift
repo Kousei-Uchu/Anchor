@@ -9,7 +9,7 @@
 //
 
 import Foundation
-import UserNotifications
+@preconcurrency import UserNotifications
 import SwiftData
 
 enum NotificationCategory: String {
@@ -110,7 +110,7 @@ struct NotificationScheduler {
     /// Removes what is pending for the window and adds the plan in one callback. Only plain values
     /// are captured, so no stored objects reach the notification centre's own queue.
     private static func replacePending(for windowID: UUID, with planned: [PlannedReminder]) {
-        let center = UNUserNotificationCenter.current()
+        nonisolated(unsafe) let center = UNUserNotificationCenter.current()
         let prefixes = Self.pendingPrefixes(for: windowID)
         center.getPendingNotificationRequests { pending in
             let old = pending.map(\.identifier).filter { id in prefixes.contains { id.hasPrefix($0) } }

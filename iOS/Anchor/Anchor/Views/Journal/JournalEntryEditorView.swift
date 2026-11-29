@@ -1702,17 +1702,21 @@ struct DrawingCanvasSheet: View {
 struct PencilCanvasRepresentable: UIViewRepresentable {
     @Binding var canvasView: PKCanvasView
 
+    /// Holds the tool picker for as long as the canvas is on screen (PKToolPicker.shared(for:) is deprecated).
+    @MainActor final class Coordinator {
+        let toolPicker = PKToolPicker()
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeUIView(context: Context) -> PKCanvasView {
         canvasView.drawingPolicy = .anyInput
         canvasView.backgroundColor = .white
         canvasView.tool = PKInkingTool(.pen, color: .black, width: 4)
-        if let window = UIApplication.shared.connectedScenes
-            .compactMap({ ($0 as? UIWindowScene)?.keyWindow }).first {
-            let toolPicker = PKToolPicker.shared(for: window)
-            toolPicker?.setVisible(true, forFirstResponder: canvasView)
-            toolPicker?.addObserver(canvasView)
-            canvasView.becomeFirstResponder()
-        }
+        let toolPicker = context.coordinator.toolPicker
+        toolPicker.setVisible(true, forFirstResponder: canvasView)
+        toolPicker.addObserver(canvasView)
+        canvasView.becomeFirstResponder()
         return canvasView
     }
 

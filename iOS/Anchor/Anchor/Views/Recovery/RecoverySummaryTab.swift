@@ -372,7 +372,6 @@ private struct RecoveryMonthPage: View {
         // 1. Get the current month parameters
         let currentMonthInterval = calendar.dateInterval(of: .month, for: .now) ?? DateInterval(start: .now, end: .now)
         let firstOfMonth = currentMonthInterval.start
-        let lastOfMonth = currentMonthInterval.end
         let daysInCurrentMonth = calendar.range(of: .day, in: .month, for: firstOfMonth)?.count ?? 30
         
         // 2. Map grid columns precisely to the 7 days of the week

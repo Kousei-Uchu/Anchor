@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import SwiftData
 import MessageUI
 
 // MARK: - Shared design system

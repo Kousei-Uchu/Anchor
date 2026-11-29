@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import CoreImage
 import CoreImage.CIFilterBuiltins
-import AVFoundation
+@preconcurrency import AVFoundation
 
 /// The recovery key as a QR code, to move it to a second device without typing it (Patch SY3, E1, D40).
 ///
@@ -142,7 +142,7 @@ final class RecoveryKeyScannerController: UIViewController, AVCaptureMetadataOut
         layer.frame = view.bounds
         view.layer.insertSublayer(layer, at: 0)
         previewLayer = layer
-        let running = session
+        nonisolated(unsafe) let running = session
         sessionQueue.async {
             running.startRunning()
         }

@@ -9,6 +9,7 @@
 
 import SwiftUI
 import SwiftData
+import Combine
 
 struct CravingToolView: View {
     @Environment(\.modelContext) private var modelContext

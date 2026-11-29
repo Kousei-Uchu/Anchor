@@ -101,10 +101,15 @@ enum FileSync {
         Task.detached(priority: .utility) {
             let result = await run()
             defaults.set(result, forKey: lastKey)
-            lock.lock()
-            running = false
-            lock.unlock()
+            finishRun()
         }
+    }
+
+    /// Clears the running flag. Kept in a synchronous function because NSLock cannot be locked from async code.
+    private static func finishRun() {
+        lock.lock()
+        running = false
+        lock.unlock()
     }
 
     /// One pass: bring in what is new, send what is sealed and not there, then let go of deleted notes.

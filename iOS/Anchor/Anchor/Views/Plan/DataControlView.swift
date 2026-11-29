@@ -2190,7 +2190,7 @@ struct DataKindListView<M: PersistentModel & DataBrowsable & DataDeletable>: Vie
 
     /// Deletes the stored records behind these rows, with whatever goes with each one, then makes anything scheduled from
     /// this kind (reminders, widgets) again from what is left.
-    private func delete(_ doomed: [DataRecord]) {
+    @MainActor private func delete(_ doomed: [DataRecord]) {
         for record in doomed {
             guard let id = record.modelID, let model = modelContext.model(for: id) as? M else { continue }
             model.deleteFromViewer(in: modelContext)
@@ -2403,7 +2403,7 @@ protocol DataDeletable {
     /// Deletes this record and whatever has to go with it.
     func deleteFromViewer(in context: ModelContext)
     /// Makes anything scheduled from this kind (reminders, the widget) again from what is left.
-    static func refreshAfterViewerDelete(in context: ModelContext)
+    @MainActor static func refreshAfterViewerDelete(in context: ModelContext)
 }
 
 extension DataDeletable where Self: PersistentModel {
@@ -2441,7 +2441,7 @@ extension SafetyPlanSection: DataDeletable {
         for child in below(id) { context.delete(child) }
         context.delete(self)
     }
-    static func refreshAfterViewerDelete(in context: ModelContext) { NotificationScheduler.resyncTriggerWindows(using: context) }
+    @MainActor static func refreshAfterViewerDelete(in context: ModelContext) { NotificationScheduler.resyncTriggerWindows(using: context) }
 }
 extension SafetyPlan: DataDeletable {}
 extension TrustedContact: DataDeletable {
@@ -2449,7 +2449,7 @@ extension TrustedContact: DataDeletable {
 }
 extension GroundingTool: DataDeletable {}
 extension TriggerWindow: DataDeletable {
-    static func refreshAfterViewerDelete(in context: ModelContext) { NotificationScheduler.resyncTriggerWindows(using: context) }
+    @MainActor static func refreshAfterViewerDelete(in context: ModelContext) { NotificationScheduler.resyncTriggerWindows(using: context) }
 }
 extension AppointmentSeries: DataDeletable {
     static func refreshAfterViewerDelete(in context: ModelContext) {
