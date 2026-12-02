@@ -44,13 +44,16 @@ enum RecoveryNotifications {
     }
 
     static func refresh(using context: ModelContext) {
-        let counters = (try? context.fetch(FetchDescriptor<RecoveryCounter>())) ?? []
+        // With Recovery switched off in Settings > Features there are no counters to plan for, so every reminder is cancelled
+        // and the home screen widget empties too (Patch FT1). The counters themselves are untouched.
+        let counters = FeatureSwitch.isOn(.recovery) ? ((try? context.fetch(FetchDescriptor<RecoveryCounter>())) ?? []) : []
         refresh(counters: counters)
         RecoveryWidgetSync.refresh(counters: counters)
     }
 
     static func refresh(counters: [RecoveryCounter]) {
         guard !DemoMode.isOn else { return }
+        let counters = FeatureSwitch.isOn(.recovery) ? counters : []
         apply(plan(counters: counters))
     }
 

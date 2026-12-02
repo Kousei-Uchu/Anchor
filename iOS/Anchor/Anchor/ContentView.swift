@@ -559,6 +559,7 @@ struct ContentView: View {
     @StateObject private var notificationDelegate = NotificationDelegate.shared
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var modelContext
+    @AppStorage(FeatureSwitch.offKey) private var featuresOffRaw = ""
 
     init() {
         let appearance = UITabBarAppearance()
@@ -579,17 +580,24 @@ struct ContentView: View {
                 .tabItem { Label("Plan", systemImage: "map.fill") }
                 .tag(1)
 
-            JournalView()
-                .tabItem { Label("Journal", systemImage: "pencil.and.outline") }
-                .tag(2)
+            // A tab that is switched off in Settings > Features is not here at all (Patch FT1).
+            if FeatureSwitch.isOn(tab: .journal, in: featuresOffRaw) {
+                JournalView()
+                    .tabItem { Label("Journal", systemImage: "pencil.and.outline") }
+                    .tag(2)
+            }
 
-            BridgeView()
-                .tabItem { Label("Bridge", systemImage: "arrow.left.arrow.right") }
-                .tag(3)
+            if FeatureSwitch.isOn(tab: .bridge, in: featuresOffRaw) {
+                BridgeView()
+                    .tabItem { Label("Bridge", systemImage: "arrow.left.arrow.right") }
+                    .tag(3)
+            }
 
-            ThreadView()
-                .tabItem { Label("Thread", systemImage: "bubble.left.and.bubble.right.fill") }
-                .tag(4)
+            if FeatureSwitch.isOn(tab: .thread, in: featuresOffRaw) {
+                ThreadView()
+                    .tabItem { Label("Thread", systemImage: "bubble.left.and.bubble.right.fill") }
+                    .tag(4)
+            }
         }
         .tint(Anchor.Theme.accent)
         .reviewWalkthrough(selectedTab: $selectedTab)

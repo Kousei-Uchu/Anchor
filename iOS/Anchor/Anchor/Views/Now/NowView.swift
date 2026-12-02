@@ -12,6 +12,7 @@ import SwiftData
 struct NowView: View {
     @Environment(\.modelContext) private var modelContext
 
+    @AppStorage(FeatureSwitch.offKey) private var featuresOffRaw = ""
     @Query(sort: \TrustedContact.sortOrder) private var contacts: [TrustedContact]
     @Query(sort: \GroundingTool.sortOrder) private var groundingTools: [GroundingTool]
 
@@ -41,38 +42,57 @@ struct NowView: View {
                     }
                     .buttonStyle(Anchor.PrimaryButtonStyle())
 
-                    if !contacts.isEmpty {
+                    // Each card below goes with its feature: switched off in Settings > Features, the card is gone (Patch FT1).
+                    if !contacts.isEmpty && FeatureSwitch.isOn(.contacts, in: featuresOffRaw) {
                         Anchor.Card {
                             QuickContactsView(contacts: contacts)
                         }
                     }
 
                     // Only appears once the user has added a Recovery counter.
-                    RecoveryNowCard()
+                    if FeatureSwitch.isOn(.recovery, in: featuresOffRaw) {
+                        RecoveryNowCard()
+                    }
 
-                    NextAppointmentCardView()
+                    if FeatureSwitch.isOn(.appointments, in: featuresOffRaw) {
+                        NextAppointmentCardView()
+                    }
 
                     // Only with the switch on in Settings, and only in the morning.
-                    SleepMorningCard()
-
-                    SafetyPlanShortcutView()
-
-                    DecisionPresetsQuickView()
-
-                    Anchor.Card(accentColor: Anchor.Theme.sage) {
-                        GroundingToolsView(allTools: groundingTools)
+                    if FeatureSwitch.isOn(.sleep, in: featuresOffRaw) {
+                        SleepMorningCard()
                     }
 
-                    Anchor.Card {
-                        TasksNowCard()
+                    if FeatureSwitch.isOn(.safetyPlan, in: featuresOffRaw) {
+                        SafetyPlanShortcutView()
                     }
 
-                    Anchor.Card(accentColor: Anchor.Theme.sage) {
-                        DeEscalationCardView()
+                    if FeatureSwitch.isOn(.decisionPresets, in: featuresOffRaw) {
+                        DecisionPresetsQuickView()
                     }
 
-                    Anchor.Card {
-                        AffirmationsCardView()
+                    if FeatureSwitch.isOn(.grounding, in: featuresOffRaw) {
+                        Anchor.Card(accentColor: Anchor.Theme.sage) {
+                            GroundingToolsView(allTools: groundingTools)
+                        }
+                    }
+
+                    if FeatureSwitch.isOn(.tasks, in: featuresOffRaw) {
+                        Anchor.Card {
+                            TasksNowCard()
+                        }
+                    }
+
+                    if FeatureSwitch.isOn(.deEscalation, in: featuresOffRaw) {
+                        Anchor.Card(accentColor: Anchor.Theme.sage) {
+                            DeEscalationCardView()
+                        }
+                    }
+
+                    if FeatureSwitch.isOn(.affirmations, in: featuresOffRaw) {
+                        Anchor.Card {
+                            AffirmationsCardView()
+                        }
                     }
                 }
                 .padding()

@@ -209,13 +209,20 @@ extension NotificationScheduler {
         let windows = (try? context.fetch(FetchDescriptor<TriggerWindow>())) ?? []
         let contacts = (try? context.fetch(FetchDescriptor<TrustedContact>(sortBy: [SortDescriptor(\.sortOrder)]))) ?? []
         let sections = (try? context.fetch(FetchDescriptor<SafetyPlanSection>())) ?? []
-        let reasons = SafetyPlanSections.reasonLines(from: sections)
-        let escalationContacts = contacts.filter { $0.escalationEnabled }
+        // A feature switched off in Settings > Features sends nothing (Patch FT1): no trigger reminders at all, and no quote
+        // from, or contact taken from, a safety plan or contacts that are switched off.
+        let reasons = FeatureSwitch.isOn(.safetyPlan) ? SafetyPlanSections.reasonLines(from: sections) : []
+        let contactsOn = FeatureSwitch.isOn(.contacts)
+        let escalationContacts = contactsOn ? contacts.filter { $0.escalationEnabled } : []
 
         for window in windows {
-            scheduler.scheduleTriggerWindow(window, reasonsPool: reasons,
-                                            escalationContacts: escalationContacts,
-                                            primaryContact: contacts.first)
+            if FeatureSwitch.isOn(.triggerWindows) {
+                scheduler.scheduleTriggerWindow(window, reasonsPool: reasons,
+                                                escalationContacts: escalationContacts,
+                                                primaryContact: contactsOn ? contacts.first : nil)
+            } else {
+                scheduler.removeTriggerWindowNotifications(for: window)
+            }
         }
         // A window that changed or was removed changes when a hard-time reminder comes, or whether it does.
         HelloReminders.refresh(using: context)
@@ -371,6 +378,8 @@ enum AppointmentReminders {
 
     static func refresh(sessions: [(id: UUID, date: Date, providerID: UUID?)], defaults: UserDefaults = .standard) {
         guard !DemoMode.isOn else { return }
+        // With Appointments switched off in Settings > Features, none are planned, so every one is cancelled (Patch FT1).
+        let sessions = FeatureSwitch.isOn(.appointments) ? sessions : []
         let evening = eveningTime(defaults: defaults)
         let planned = plan(
             sessions: sessions,
@@ -965,6 +974,8 @@ enum HelloReminders {
                         messages: [ThreadMessage] = [], windows: [TriggerWindow] = [],
                         sessions: [Date] = []) {
         guard !DemoMode.isOn else { return }
+        // With Contacts switched off in Settings > Features, nobody is planned for, so every hello reminder is cancelled (Patch FT1).
+        let contacts = FeatureSwitch.isOn(.contacts) ? contacts : []
         let days = supportDays(of: contacts, entries: entries)
         let follow = followUps(of: messages, contacts: contacts)
         let starts = companions(of: companionEntries(of: contacts), windows: windowEntries(of: windows))

@@ -17,6 +17,7 @@ struct PlanView: View {
 
     @Query(sort: \GroundingTool.sortOrder) private var groundingTools: [GroundingTool]
     @AppStorage(TabLayoutStyle.storageKey) private var layoutRaw = TabLayoutStyle.widgets.rawValue
+    @AppStorage(FeatureSwitch.offKey) private var featuresOffRaw = ""
 
     @State private var showSettings = false
 
@@ -116,48 +117,78 @@ struct PlanView: View {
     // Icons (classic): the original tile rows.
     private var tileLayout: some View {
         VStack(alignment: .leading, spacing: 26) {
-                    Anchor.TileRow(title: "Safety & people") {
-                        NavigationLink { ContactsView() } label: {
-                            Anchor.TileButtonLabel(icon: "person.2.fill", title: "Contacts", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { SafetyPlanView() } label: {
-                            Anchor.TileButtonLabel(icon: "shield.fill", title: "Safety plan", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { TriggerWindowListView() } label: {
-                            Anchor.TileButtonLabel(icon: "clock.fill", title: "Trigger windows", tint: Anchor.Theme.sage)
-                        }
-                        NavigationLink { ProviderPageHost(page: .sessions) } label: {
-                            Anchor.TileButtonLabel(icon: "calendar", title: "Appointments", tint: Anchor.Theme.sage)
-                        }
-                    }
-
-                    Anchor.TileRow(title: "Presets & tools") {
-                        NavigationLink { GroundingToolsListView() } label: {
-                            Anchor.TileButtonLabel(icon: "leaf.fill", title: "Grounding tools", tint: Anchor.Theme.sage)
-                        }
-                        NavigationLink { TasksView() } label: {
-                            Anchor.TileButtonLabel(icon: "checkmark.circle.fill", title: "Tasks", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { PresetsView() } label: {
-                            Anchor.TileButtonLabel(icon: "checklist", title: "Presets", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { DeEscalationScriptsView() } label: {
-                            Anchor.TileButtonLabel(icon: "wind", title: "De-escalation", tint: Anchor.Theme.sage)
-                        }
-                        NavigationLink { AffirmationsView() } label: {
-                            Anchor.TileButtonLabel(icon: "sparkles", title: "Affirmations", tint: Anchor.Theme.accent)
+                    if FeatureSwitch.anyOn([.contacts, .safetyPlan, .triggerWindows, .appointments], in: featuresOffRaw) {
+                        Anchor.TileRow(title: "Safety & people") {
+                            if FeatureSwitch.isOn(.contacts, in: featuresOffRaw) {
+                                NavigationLink { ContactsView() } label: {
+                                    Anchor.TileButtonLabel(icon: "person.2.fill", title: "Contacts", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.safetyPlan, in: featuresOffRaw) {
+                                NavigationLink { SafetyPlanView() } label: {
+                                    Anchor.TileButtonLabel(icon: "shield.fill", title: "Safety plan", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.triggerWindows, in: featuresOffRaw) {
+                                NavigationLink { TriggerWindowListView() } label: {
+                                    Anchor.TileButtonLabel(icon: "clock.fill", title: "Trigger windows", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.appointments, in: featuresOffRaw) {
+                                NavigationLink { ProviderPageHost(page: .sessions) } label: {
+                                    Anchor.TileButtonLabel(icon: "calendar", title: "Appointments", tint: Anchor.Theme.sage)
+                                }
+                            }
                         }
                     }
 
-                    Anchor.TileRow(title: "Recovery") {
-                        NavigationLink { RecoveryHomeView() } label: {
-                            Anchor.TileButtonLabel(icon: "calendar.badge.checkmark", title: "Counters", tint: Anchor.Theme.sage)
+                    if FeatureSwitch.anyOn([.grounding, .tasks, .decisionPresets, .deEscalation, .affirmations], in: featuresOffRaw) {
+                        Anchor.TileRow(title: "Presets & tools") {
+                            if FeatureSwitch.isOn(.grounding, in: featuresOffRaw) {
+                                NavigationLink { GroundingToolsListView() } label: {
+                                    Anchor.TileButtonLabel(icon: "leaf.fill", title: "Grounding tools", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.tasks, in: featuresOffRaw) {
+                                NavigationLink { TasksView() } label: {
+                                    Anchor.TileButtonLabel(icon: "checkmark.circle.fill", title: "Tasks", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.decisionPresets, in: featuresOffRaw) {
+                                NavigationLink { PresetsView() } label: {
+                                    Anchor.TileButtonLabel(icon: "checklist", title: "Presets", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.deEscalation, in: featuresOffRaw) {
+                                NavigationLink { DeEscalationScriptsView() } label: {
+                                    Anchor.TileButtonLabel(icon: "wind", title: "De-escalation", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.affirmations, in: featuresOffRaw) {
+                                NavigationLink { AffirmationsView() } label: {
+                                    Anchor.TileButtonLabel(icon: "sparkles", title: "Affirmations", tint: Anchor.Theme.accent)
+                                }
+                            }
                         }
-                        NavigationLink { CravingToolView() } label: {
-                            Anchor.TileButtonLabel(icon: "wind", title: "Riding out an urge", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { RecoveryMotivationsView() } label: {
-                            Anchor.TileButtonLabel(icon: "heart.fill", title: "Who I'm doing this for", tint: Anchor.Theme.accent)
+                    }
+
+                    if FeatureSwitch.anyOn([.recovery, .motivations], in: featuresOffRaw) {
+                        Anchor.TileRow(title: "Recovery") {
+                            if FeatureSwitch.isOn(.recovery, in: featuresOffRaw) {
+                                NavigationLink { RecoveryHomeView() } label: {
+                                    Anchor.TileButtonLabel(icon: "calendar.badge.checkmark", title: "Counters", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.recovery, in: featuresOffRaw) {
+                                NavigationLink { CravingToolView() } label: {
+                                    Anchor.TileButtonLabel(icon: "wind", title: "Riding out an urge", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.motivations, in: featuresOffRaw) {
+                                NavigationLink { RecoveryMotivationsView() } label: {
+                                    Anchor.TileButtonLabel(icon: "heart.fill", title: "Who I'm doing this for", tint: Anchor.Theme.accent)
+                                }
+                            }
                         }
                     }
                 }
@@ -168,16 +199,22 @@ struct PlanView: View {
     /// re-add" rather than diffing — cheap enough at this scale, and
     /// guarantees the schedule always matches what's currently in Plan.
     private func rescheduleTriggerWindowNotifications(using scheduler: NotificationScheduler) {
-        let reasons = SafetyPlanSections.reasonLines(from: planSections)
-        let escalationContacts = contacts.filter { $0.escalationEnabled }
+        // A feature switched off in Settings > Features sends nothing (Patch FT1).
+        let reasons = FeatureSwitch.isOn(.safetyPlan) ? SafetyPlanSections.reasonLines(from: planSections) : []
+        let contactsOn = FeatureSwitch.isOn(.contacts)
+        let escalationContacts = contactsOn ? contacts.filter { $0.escalationEnabled } : []
 
         for window in triggerWindows {
-            scheduler.scheduleTriggerWindow(
-                window,
-                reasonsPool: reasons,
-                escalationContacts: escalationContacts,
-                primaryContact: contacts.first
-            )
+            if FeatureSwitch.isOn(.triggerWindows) {
+                scheduler.scheduleTriggerWindow(
+                    window,
+                    reasonsPool: reasons,
+                    escalationContacts: escalationContacts,
+                    primaryContact: contactsOn ? contacts.first : nil
+                )
+            } else {
+                scheduler.removeTriggerWindowNotifications(for: window)
+            }
         }
     }
 

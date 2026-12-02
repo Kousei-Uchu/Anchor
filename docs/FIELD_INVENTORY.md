@@ -569,6 +569,10 @@ Every key the app keeps in the phone's settings (UserDefaults and `@AppStorage`)
 | anchor.sleep.health.write | saving typed nights to Apple Health | plain | plain | an on or off switch |
 | anchor.sleep.health.stages | showing sleep stages read from Apple Health | plain | plain | an on or off switch |
 | anchor.privacy.hideInSwitcher | covering Anchor in the app switcher when the app lock is off | plain | plain | an on or off switch |
+| anchor.features.off | which features are switched off | plain | plain | a list of fixed feature names, nothing typed |
+| anchor.features.lock.set | whether a password is set for the Features page | plain | plain | an on or off marker; the password and recovery code are only in the Keychain, never here |
+| anchor.features.lock.failures | wrong tries in a row on the Features page | plain | plain | a number |
+| anchor.features.lock.until | when the next try on the Features page is allowed | plain | plain | a time |
 | reminders.appointment.dayBefore | the day-before session reminder | plain | plain | an on or off switch |
 | reminders.appointment.sameDay | the same-day session reminder | plain | plain | an on or off switch |
 | recovery.pledgeReminder.enabled | the pledge reminder | plain | plain | an on or off switch |

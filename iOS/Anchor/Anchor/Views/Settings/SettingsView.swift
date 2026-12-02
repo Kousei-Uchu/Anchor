@@ -42,6 +42,7 @@ struct SettingsView: View {
     @StateObject private var appLock = AppLock.shared
     @State private var faceIDEnabled = AppLock.shared.isEnabled
     @AppStorage(PrivacyCoverSettings.hideInSwitcherKey) private var hideInSwitcher = true
+    @AppStorage(FeatureSwitch.offKey) private var featuresOffRaw = ""
     @State private var showTour = false
 
     @AppStorage(TabLayoutStyle.storageKey) private var layoutRaw = TabLayoutStyle.widgets.rawValue
@@ -108,13 +109,15 @@ struct SettingsView: View {
 
                 Anchor.SettingsSection(title: nil) {
                     pageLink("Reminders") { remindersPage }
-                    if showsRecovery {
+                    if showsRecovery && FeatureSwitch.isOn(.recovery, in: featuresOffRaw) {
                         pageLink("Recovery") { recoveryPage }
                     }
-                    if showsSleep {
+                    if showsSleep && FeatureSwitch.isOn(.sleep, in: featuresOffRaw) {
                         pageLink("Sleep") { sleepPage }
                     }
-                    pageLink("Journal") { journalPage }
+                    if FeatureSwitch.isOn(tab: .journal, in: featuresOffRaw) {
+                        pageLink("Journal") { journalPage }
+                    }
                 }
 
                 Anchor.SettingsSection(
@@ -144,6 +147,7 @@ struct SettingsView: View {
                 }
 
                 Anchor.SettingsSection(title: nil) {
+                    pageLink("Features") { FeaturesGateView() }
                     pageLink("Your data and help") { dataAndHelpPage }
                 }
             }

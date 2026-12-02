@@ -108,7 +108,8 @@ enum WidgetLayoutStore {
         for id in tab.defaultOrder where !seen.contains(id) {
             result.append(id)
         }
-        return result
+        // A feature that is switched off in Settings > Features is not in the list at all, hidden or not (Patch FT1).
+        return result.filter { FeatureSwitch.isOn($0) }
     }
 }
 
@@ -173,7 +174,12 @@ extension Anchor {
         @Environment(\.dynamicTypeSize) private var typeSize
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-        private var ordered: [WidgetID] { WidgetLayoutStore.ordering(for: tab, orderRaw: orderRaw) }
+        /// Reads the features setting so the tab redraws the moment a feature is switched off or on.
+        @AppStorage(FeatureSwitch.offKey) private var featuresOffRaw = ""
+
+        private var ordered: [WidgetID] {
+            WidgetLayoutStore.ordering(for: tab, orderRaw: orderRaw).filter { FeatureSwitch.isOn($0, in: featuresOffRaw) }
+        }
         private var hidden: Set<WidgetID> { Set(WidgetLayoutStore.decode(hiddenRaw)) }
         private var fullWidth: Set<WidgetID> { Set(WidgetLayoutStore.decode(fullRaw)) }
         private var visible: [WidgetID] { ordered.filter { !hidden.contains($0) } }

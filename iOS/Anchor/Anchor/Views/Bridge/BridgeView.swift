@@ -8,6 +8,7 @@ import SwiftData
 
 struct BridgeView: View {
     @AppStorage(TabLayoutStyle.storageKey) private var layoutRaw = TabLayoutStyle.widgets.rawValue
+    @AppStorage(FeatureSwitch.offKey) private var featuresOffRaw = ""
     @State private var showReframing = false
     @State private var showExport = false
 
@@ -98,36 +99,52 @@ struct BridgeView: View {
     // Icons (classic): the original tile rows.
     private var tileLayout: some View {
         VStack(alignment: .leading, spacing: 26) {
-                    Anchor.TileRow(title: "For your psych") {
-                        NavigationLink { BridgeDraftListView() } label: {
-                            Anchor.TileButtonLabel(icon: "doc.text.fill", title: "Draft notes", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { ProviderPageHost(page: .prep) } label: {
-                            Anchor.TileButtonLabel(icon: "list.bullet.clipboard.fill", title: "Session prep", tint: Anchor.Theme.accent)
-                        }
-                        NavigationLink { ProviderPageHost(page: .afterSession) } label: {
-                            Anchor.TileButtonLabel(icon: "note.text", title: "Post-session notes", tint: Anchor.Theme.accent)
+                    if FeatureSwitch.anyOn([.thingsToRaise, .nextSession], in: featuresOffRaw) {
+                        Anchor.TileRow(title: "For your psych") {
+                            if FeatureSwitch.isOn(.thingsToRaise, in: featuresOffRaw) {
+                                NavigationLink { BridgeDraftListView() } label: {
+                                    Anchor.TileButtonLabel(icon: "doc.text.fill", title: "Draft notes", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.nextSession, in: featuresOffRaw) {
+                                NavigationLink { ProviderPageHost(page: .prep) } label: {
+                                    Anchor.TileButtonLabel(icon: "list.bullet.clipboard.fill", title: "Session prep", tint: Anchor.Theme.accent)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.nextSession, in: featuresOffRaw) {
+                                NavigationLink { ProviderPageHost(page: .afterSession) } label: {
+                                    Anchor.TileButtonLabel(icon: "note.text", title: "Post-session notes", tint: Anchor.Theme.accent)
+                                }
+                            }
                         }
                     }
 
-                    Anchor.TileRow(title: "Tools & reference") {
-                        Button {
-                            showReframing = true
-                        } label: {
-                            Anchor.TileButtonLabel(icon: "arrow.triangle.2.circlepath", title: "Reframing", tint: Anchor.Theme.sage)
+                    if FeatureSwitch.anyOn([.reframing, .feedbackLoops, .personalGoals], in: featuresOffRaw) {
+                        Anchor.TileRow(title: "Tools & reference") {
+                            if FeatureSwitch.isOn(.reframing, in: featuresOffRaw) {
+                                Button {
+                                    showReframing = true
+                                } label: {
+                                    Anchor.TileButtonLabel(icon: "arrow.triangle.2.circlepath", title: "Reframing", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.feedbackLoops, in: featuresOffRaw) {
+                                NavigationLink { FeedbackLoopDiagramListView() } label: {
+                                    Anchor.TileButtonLabel(icon: "point.3.connected.trianglepath.dotted", title: "Feedback loops", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            if FeatureSwitch.isOn(.personalGoals, in: featuresOffRaw) {
+                                NavigationLink { PersonalGoalsView() } label: {
+                                    Anchor.TileButtonLabel(icon: "flag.fill", title: "Personal goals", tint: Anchor.Theme.sage)
+                                }
+                            }
+                            // Personal copy only: compiled out of every public build. See NSWMentalHealthReferenceView.swift.
+                            #if PERSONAL_BUILD
+                            NavigationLink { NSWMentalHealthReferenceView() } label: {
+                                Anchor.TileButtonLabel(icon: "building.columns.fill", title: "NSW mental health law", tint: Anchor.Theme.accent)
+                            }
+                            #endif
                         }
-                        NavigationLink { FeedbackLoopDiagramListView() } label: {
-                            Anchor.TileButtonLabel(icon: "point.3.connected.trianglepath.dotted", title: "Feedback loops", tint: Anchor.Theme.sage)
-                        }
-                        NavigationLink { PersonalGoalsView() } label: {
-                            Anchor.TileButtonLabel(icon: "flag.fill", title: "Personal goals", tint: Anchor.Theme.sage)
-                        }
-                        // Personal copy only: compiled out of every public build. See NSWMentalHealthReferenceView.swift.
-                        #if PERSONAL_BUILD
-                        NavigationLink { NSWMentalHealthReferenceView() } label: {
-                            Anchor.TileButtonLabel(icon: "building.columns.fill", title: "NSW mental health law", tint: Anchor.Theme.accent)
-                        }
-                        #endif
                     }
                 }
     }
