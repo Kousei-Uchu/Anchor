@@ -9,7 +9,7 @@ the source of reminder quotes.
 - A section can sit under another one (`parentID`, a link to the other section and nothing else). It then shows inside that
   section's card as a subheading, with its own icon, subtitle and words. A subheading can have subheadings of its own, down to a
   sub-subheading (three levels in all).
-- Add one by pressing and holding a card and choosing **Add a subheading**, or open any section and choose where it **Sits under**.
+- Add one by pressing and holding a card and choosing **Add a subheading**, or open any section and choose where it **Sits under**. Open a section and use **Move up** and **Move down** (Patch SP5) to put it in order among the cards, or among the subheadings under the same section.
   A section cannot sit under itself or under anything that sits under it.
 - Each heading and subheading has an optional **subtitle**, a line under its title (`subtitle`, locked like the title).
 - Hiding a section hides what sits under it. Deleting a section deletes what sits under it, and the delete question says so.

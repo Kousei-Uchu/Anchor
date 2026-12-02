@@ -225,6 +225,42 @@ struct SafetyPlanView: View {
         return depth
     }
 
+    /// The sections that share this one's place: the other cards, or the other subheadings under the same section. In the
+    /// order they are shown.
+    private func siblings(of section: SafetyPlanSection) -> [SafetyPlanSection] {
+        let ids = Set(sections.map(\.id))
+        let parent = section.parentID.flatMap { ids.contains($0) ? $0 : nil }
+        return sections.filter { other in
+            let otherParent = other.parentID.flatMap { ids.contains($0) ? $0 : nil }
+            return otherParent == parent
+        }
+    }
+
+    private func canMove(_ section: SafetyPlanSection, by step: Int) -> Bool {
+        let group = siblings(of: section)
+        guard let index = group.firstIndex(where: { $0.id == section.id }) else { return false }
+        return group.indices.contains(index + step)
+    }
+
+    /// Swaps this section's place with its neighbour's, by trading their positions. Nothing else changes order.
+    private func move(_ section: SafetyPlanSection, by step: Int) {
+        let group = siblings(of: section)
+        guard let index = group.firstIndex(where: { $0.id == section.id }), group.indices.contains(index + step) else { return }
+        let neighbour = group[index + step]
+        let mine = section.sortOrder
+        section.sortOrder = neighbour.sortOrder
+        neighbour.sortOrder = mine
+        // Two sections can share a position (hidden ones, or ones made before positions were kept apart), so a swap would
+        // change nothing. Then the whole group is renumbered in its new order.
+        if section.sortOrder == neighbour.sortOrder {
+            var reordered = group
+            reordered.swapAt(index, index + step)
+            for (position, member) in reordered.enumerated() { member.sortOrder = position }
+        }
+        section.lastEditedAt = .now
+        neighbour.lastEditedAt = .now
+    }
+
     /// Where a section can go: not itself, not anything under it, and no deeper than a sub-subheading.
     private func parentChoices(for section: SafetyPlanSection) -> [SafetyPlanSection] {
         let blocked = Set(descendants(of: section).map(\.id) + [section.id])
@@ -314,6 +350,28 @@ struct SafetyPlanView: View {
                     }
                 } footer: {
                     Text("Put this under another section to show it as a subheading inside that card.")
+                }
+                if siblings(of: section).count > 1 {
+                    Section {
+                        Button {
+                            move(section, by: -1)
+                        } label: {
+                            Label("Move up", systemImage: "arrow.up")
+                        }
+                        .disabled(!canMove(section, by: -1))
+                        Button {
+                            move(section, by: 1)
+                        } label: {
+                            Label("Move down", systemImage: "arrow.down")
+                        }
+                        .disabled(!canMove(section, by: 1))
+                    } header: {
+                        Text("Order")
+                    } footer: {
+                        Text(section.parentID == nil
+                             ? "Where this card sits among the others. You can also drag cards on the safety plan."
+                             : "Where this subheading sits among the others under the same section.")
+                    }
                 }
                 SafetyPlanItemsEditor(section: section)
                 Section {
