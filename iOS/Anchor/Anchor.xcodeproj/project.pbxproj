@@ -567,8 +567,8 @@
 				6D0D68A979F9466BAA2A9C64 /* Sources */,
 				996FB510E2C948CC84C2F9D4 /* Resources */,
 				868E8B10D3F84AF8840D97CD /* Frameworks */,
-				408E5EAEB7D845D783F655AA /* Embed Foundation Extensions */,
 				A1B2C3D4E5F60718293A4B01 /* Set version from git */,
+				408E5EAEB7D845D783F655AA /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
@@ -709,6 +709,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
 			);
 			name = "Set version from git";
 			outputFileListPaths = (
@@ -728,6 +729,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
 			);
 			name = "Set version from git";
 			outputFileListPaths = (

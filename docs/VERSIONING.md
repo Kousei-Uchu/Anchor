@@ -42,6 +42,14 @@ Other scripts:
 | `scripts/new-release.sh [--push]` | Starts a new major (`release-N`) on the current commit, and with `--push` pushes it and makes the GitHub release if the `gh` tool is installed |
 | `scripts/tag-history.sh [--all]` | Gives earlier commits their `v...` tags, for the commits after the newest build or release tag, or with `--all` for every commit |
 
+## The build phase (Patch VER2)
+
+The "Set version from git" Run Script phase is on both the app and the widget, and both must end up with the same build number, or Xcode stops with
+"The CFBundleVersion of an app extension must match that of its containing parent app". Xcode checks that while it embeds the extension, so on the app
+the phase has to come **before** "Embed Foundation Extensions" (Patch VER1 had it after, which caused exactly that error). Both phases also declare the
+built Info.plist as an input, so they always run after it has been made. `scripts/check-version-phase.mjs` (part of `check-all.sh`) fails if any of that
+stops being true, and `version.sh` now fails the build, rather than warning, if the Info.plist is not there.
+
 ## What you do
 
 1. After you upload a build: `bash scripts/tag-build.sh` (or `bash scripts/tag-build.sh <commit>` if you have committed since

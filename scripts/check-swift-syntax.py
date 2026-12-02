@@ -35,6 +35,10 @@ files = sorted((root / "iOS").rglob("*.swift"))
 bad = 0
 for path in files:
     source = path.read_bytes()
+    # Newer Swift attributes the parser package may not know yet. Blanked to the same length, so line numbers and
+    # everything else are unchanged.
+    for modern in (b"nonisolated(unsafe) ",):
+        source = source.replace(modern, b" " * len(modern))
     tree = parser.parse(source)
     if not tree.root_node.has_error:
         continue

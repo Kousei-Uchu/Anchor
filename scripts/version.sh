@@ -65,7 +65,11 @@ case "$mode" in
   next-tag) echo "build-$major.$minor" ;;
   apply)
     plist="${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
-    if [ ! -f "$plist" ]; then echo "warning: version.sh could not find $plist"; exit 0; fi
+    if [ ! -f "$plist" ]; then
+      # Not a warning: if the app and the widget end up with different build numbers, Xcode refuses the build.
+      echo "error: version.sh could not find $plist. This build phase must run after the Info.plist is made (it declares it as an input) and before Embed Foundation Extensions."
+      exit 1
+    fi
     set_key() {
       /usr/libexec/PlistBuddy -c "Set :$1 $2" "$plist" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :$1 string $2" "$plist"
     }
