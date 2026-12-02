@@ -84,11 +84,12 @@
       "title": "Safety plan",
       "whatItIs": "A plan you write once, while you are calm, so it is there when you need it.",
       "howToUse": [
-        "It is made of sections that belong to you. It starts with four, and every one can be renamed, rewritten, hidden or deleted. Tap a card to open it and change its name, its words, its icon and colour, and whether it shows. The plus adds a section of your own, and Reorder changes the order. Nothing is written for you."
+        "It is made of sections that belong to you. It starts with four, and every one can be renamed, rewritten, hidden or deleted. Tap a card to open it and change its name, a line under the name, its words, its icon and colour, and whether it shows. The plus adds a section of your own, and Reorder changes the order. A section can sit under another one, shown as a subheading inside that card, and pressing and holding a card adds one. Each section is words, a list, people, grounding tools or goals. A list holds items with a note on each, and you can set the fields every item has, such as a name and a phone number. People, grounding tools and goals point at the ones you already have, so their names and numbers are always the current ones, and an item can also open a website or a phone number. The share button at the top sends only the safety plan, as text or a PDF, and shows you how it will read first. Nothing is written for you."
       ],
       "tips": [
         "One section at a time can be used for reminder quotes. Turn on Use this for reminder quotes inside it, and a line from it shows when you open a trigger window reminder, always in your own words. It never shows on the lock screen.",
-        "A hidden section stays saved. It just does not show.",
+        "A hidden section stays saved. It just does not show, and neither does anything under it.",
+        "Open a section to move it up or down among the others, or to change what it sits under.",
         "The date it was last changed is shown at the bottom."
       ],
       "inTour": true
@@ -242,12 +243,13 @@
       "title": "Sleep",
       "whatItIs": "A quiet record of your nights, only for you to look back over.",
       "howToUse": [
-        "Add a night with when you went to bed and when you woke, and the time asleep is worked out. If you do not know the times, type how long you slept instead. Pick how it felt from three words you can rename, and write a note if you want one. The screen shows a dot for each of the last 30 nights and a plain line on the usual range. There is no score, no target and no streak. Settings has switches for a Last night card on Now, a small row for each night in the Journal, one more question in a check-in, and a morning reminder. All of them are off until you turn them on."
+        "Add a night with when you went to bed and when you woke, and the time asleep is worked out. If you do not know the times, type how long you slept instead. Pick how it felt from three words you can rename, and write a note if you want one. The plus adds last night, a nap or other sleep, or sleep for an earlier day, and you can have more than one sleep on a day. The screen shows a dot for each of the last 30 nights and a plain line on the usual range, and opens a calendar you can scroll back through month by month. Each day shows the night and any daytime sleep, and tapping a day shows all of it. There is no score, no target and no streak. Settings has switches for a Last night card on Now, a small row for each night in the Journal, one more question in a check-in, and a morning reminder. All of them are off until you turn them on."
       ],
       "tips": [
         "Sleep starts hidden on Plan. Turn it on under Customise.",
         "Apple Health is optional and sits at the bottom of this screen, with one switch for bringing nights in and one for saving the nights you type. Nothing is asked of Health until you switch one on, and a night you typed is never replaced.",
         "Bringing nights in only reads sleep, each time you open the screen, and the nights are never saved in Anchor, so they never go to iCloud. To stop Anchor asking at all, change Sleep under Sharing in the Health app. Stop reading sleep from Apple Health clears those nights from Anchor and leaves Health itself alone.",
+        "With a watch that records sleep stages, a switch under Apple Health shows core, deep, REM and awake time for each sleep. Stages are read when needed and never saved in Anchor, and there is no good amount of any stage.",
         "Saving writes only nights with both a bed time and a wake time, marked as coming from Anchor. A night Health already has from somewhere else is left alone, and deleting a night here removes the one Anchor saved. Remove what Anchor saved takes out only that."
       ],
       "inTour": true
@@ -258,7 +260,7 @@
       "title": "Your data",
       "whatItIs": "Everything Anchor stores about you, and what you can do with it.",
       "howToUse": [
-        "Look at what's stored asks for your lock again, then lists every kind of thing Anchor holds. It is read only, with a switch to blur what is written. Export everything is plain text without photos or voice notes, so anyone with the file can read it. Make an encrypted backup includes photos and voice notes and is locked with a password you choose. Import opens either kind. The CSV and PDF exports are for your journal, check-ins and sleep, over all time or a date range. Clear all data removes everything from this phone and cannot be undone."
+        "Look at what's stored asks for your lock again, then lists every kind of thing Anchor holds. You can open any entry and read every field, with a switch to blur what is written, and delete a single entry or several, with the same clean-up its own screen does. To change something, use its own screen. Export everything is plain text without photos or voice notes, so anyone with the file can read it. Make an encrypted backup includes photos and voice notes and is locked with a password you choose. Import opens either kind. The CSV and PDF exports are for your journal, check-ins and sleep, over all time or a date range. Clear all data removes everything from this phone and cannot be undone."
       ],
       "tips": [
         "Anchor does not keep a backup's password and cannot get it back, so keep it somewhere safe.",
@@ -349,7 +351,7 @@
       "title": "Personal goals",
       "whatItIs": "Goals in your own words, with a few notes along the way.",
       "howToUse": [
-        "Use the plus to write what you want and why it matters to you. Say where it is: Working on it, Reached or Set aside for now. Add short dated notes as things change. Tap a goal to open it."
+        "Use the plus to write what you want and why it matters to you. Say where it is: Working on it, Reached or Set aside for now. You can also mark it as short term or long term, only to help you sort. Add short dated notes as things change. Tap a goal to open it."
       ],
       "tips": [
         "Nothing is scored and nothing becomes a percentage.",
@@ -536,7 +538,7 @@
       "title": "Settings",
       "whatItIs": "The switches, reminders and controls for the whole app. You can use Anchor without changing any of them.",
       "howToUse": [
-        "Settings is a short list. Privacy has Require Face ID, which locks Anchor on its own, separately from your phone's lock. Reminders, Journal, and (once they have something to show) Recovery and Sleep each open their own page. The Reminders page has the daily check-in, with a time you choose, and the focus timer's alerts and lock screen timer. Session reminders has two switches for the evening before and a couple of hours before a session. Hello reminders has a switch, a time and the days for each person you have added. Support day reminders has a switch for each person, and a choice of the morning of a day or the day before. Follow-up reminders shows how many are waiting and removes them all. Hard-time reminders has a switch for each person, and the trigger windows it is for. After-session reminders has a switch for each person, and whether it comes that evening or the next morning. Layout switches Plan, Bridge and Thread between widgets and a grid of icons, and opens Customise widgets. Your data and help opens a page with Your data, Safety copy, iCloud sync, Lock my data and Encryption; Help, with Take the tour and About Anchor; and More, with Showcase mode and the optional extras."
+        "Settings is a short list. Privacy has Require Face ID, which locks Anchor on its own, separately from your phone's lock, and Hide Anchor in the app switcher, which shows a plain screen instead of what was open. Reminders, Journal, and (once they have something to show) Recovery and Sleep each open their own page. Features switches tabs and tiles off as a whole. Crisis numbers adds numbers of your own and, if you want them, lines for LGBTQIA+ people and for the region's Indigenous peoples. The Reminders page has the daily check-in, with a time you choose, and the focus timer's alerts and lock screen timer. Session reminders has two switches for the evening before and a couple of hours before a session. Hello reminders has a switch, a time and the days for each person you have added. Support day reminders has a switch for each person, and a choice of the morning of a day or the day before. Follow-up reminders shows how many are waiting and removes them all. Hard-time reminders has a switch for each person, and the trigger windows it is for. After-session reminders has a switch for each person, and whether it comes that evening or the next morning. Layout switches Plan, Bridge and Thread between widgets and a grid of icons, and opens Customise widgets. Your data and help opens a page with Your data, Safety copy, iCloud sync, Lock my data and Encryption; Help, with Take the tour and About Anchor; and More, with Showcase mode and the optional extras."
       ],
       "tips": [
         "The reminders and the optional extras are off until you switch them on.",
@@ -571,7 +573,37 @@
       ],
       "tips": [
         "Sleep starts hidden. Turn it on here when you want it.",
-        "On Plan, Bridge and Thread you can also customise from the tab itself, and make a half-width widget full width there."
+        "On Plan, Bridge and Thread you can also customise from the tab itself, and make a half-width widget full width there.",
+        "A widget whose feature is switched off under Features is not listed here at all."
+      ],
+      "inTour": false
+    },
+    {
+      "id": "settings.features",
+      "tab": null,
+      "title": "Features",
+      "whatItIs": "A way to switch a whole part of Anchor off, so it is not there when you open the app.",
+      "howToUse": [
+        "Each tab (Journal, Bridge and Thread) and each tile on Plan, Bridge and Thread has a switch. Switch one off and it goes from everywhere: its tab or tile, its card on Now, its page in Settings and its reminders. Nothing is deleted, and when you switch it on again it is all back. At the bottom you can set a password for this page. It is a password of its own, not your phone's passcode, and it is kept only on this phone, never in an export or a backup. With it set, the page asks for the password before it opens and locks again when you leave Anchor. You are given a recovery code, shown once, and Forgot the password? takes that code and a new password."
+      ],
+      "tips": [
+        "The crisis numbers, the check-in and Settings cannot be switched off, so they are always there.",
+        "Keep the recovery code somewhere safe. Without the password or the code the page cannot be opened, and the only way back is deleting Anchor and starting again, which also removes what is saved on this phone.",
+        "Five wrong tries in a row make the page wait before the next try, and each one after that waits longer."
+      ],
+      "inTour": false
+    },
+    {
+      "id": "now.crisis-numbers",
+      "tab": "now",
+      "title": "Crisis numbers",
+      "whatItIs": "The numbers to ring or text when things are very bad, for the region you are in.",
+      "howToUse": [
+        "The card on Now shows your region's emergency number and crisis lines, and Find a helpline is always there for anywhere else. Under Settings, Crisis numbers, you can add numbers of your own, such as someone you trust, and switch on extra lines: LGBTQIA+ support lines, and lines for the region's Indigenous peoples where one has been checked. A line says when it is open if that is not all day."
+      ],
+      "tips": [
+        "You can pick a different region on the card, for example when you are travelling.",
+        "Where no extra line has been checked for a region there is no switch for it, rather than a number nobody has checked."
       ],
       "inTour": false
     },
