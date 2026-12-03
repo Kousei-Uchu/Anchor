@@ -848,6 +848,23 @@ enum AboutContent {
             AboutNote(title: "Sections of your own", body: "The safety plan and the Boundaries list are sections you rename, reorder and hide."),
             AboutNote(title: "A new Journal page", body: "The page works like Apple's Journal, with bookmarks and a month and year view."),
             AboutNote(title: "Feedback loops", body: "Draw a loop or a free map from a template, and share it as a picture or a PDF."),
+            AboutNote(title: "Sleep calendar", body: "A month calendar of your sleep that you scroll back through. Each day shows the night and any nap, and tapping a day shows all of it."),
+            AboutNote(title: "Naps and earlier days", body: "Log a nap, more than one sleep in a day, or sleep for an earlier day. Naps stay out of the usual range."),
+            AboutNote(title: "Sleep stages", body: "With a watch that records them, core, deep, REM and awake time can show on each sleep. They are read when needed and never saved in Anchor."),
+            AboutNote(title: "More in the safety plan", body: "Subheadings, a line under each heading, and lists with a note on each item. You choose the fields for each entry."),
+            AboutNote(title: "Links in the safety plan", body: "A section can point at your people, grounding tools or goals, or open a website or phone number. The names are always the current ones."),
+            AboutNote(title: "Share the safety plan", body: "Send only the safety plan, as text or a PDF, after you have read it as it will go."),
+            AboutNote(title: "Switch parts off", body: "Switch whole tabs and tiles off under Settings, Features. You can lock that page with a password of its own and a recovery code."),
+            AboutNote(title: "Your own crisis numbers", body: "Add numbers of your own to the crisis card, and switch on lines for LGBTQIA+ and Indigenous people in your region. Find a helpline is always there."),
+            AboutNote(title: "Short or long term goals", body: "Mark a goal as short term or long term, only to help you sort."),
+            AboutNote(title: "Delete from what's stored", body: "Delete one entry, or several, from the screen that shows what Anchor holds."),
+            AboutNote(title: "Hidden in the app switcher", body: "Anchor shows a plain screen in the app switcher, and the lock now covers any page you had open. You can switch this off."),
+            AboutNote(title: "The exact version", body: "About shows the version, the build and the commit it came from, and a support email starts with them."),
+        ], changed: [
+            AboutNote(title: "Apple Health nights", body: "Nights from Apple Health are now read each time and never saved in Anchor, so they never reach iCloud."),
+            AboutNote(title: "Saving sleep to Health", body: "Only another source's time asleep stops a night from being saved, and the screen says why when a night is left alone or Health refuses."),
+            AboutNote(title: "Relapse days", body: "A relapse day on the calendar no longer has an x."),
+            AboutNote(title: "Streaks and milestones", body: "Streaks can be switched off everywhere in Recovery. Milestones show only when their switch is on."),
         ]),
     ]
 
