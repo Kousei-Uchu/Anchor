@@ -54,7 +54,7 @@ You need: a Mac with **Xcode 26 or later** (Apple requires current-SDK builds fo
 3. **Product**, **Archive**. Wait for the Organizer window.
 4. Select the archive, **Distribute App**, **App Store Connect**, **Distribute** (keep the defaults: upload, automatically manage signing).
 5. Wait for the email, or watch **TestFlight** in App Store Connect. Processing takes 5 to 30 minutes. After it uploads, run `PUSH=1 bash scripts/tag-build.sh` so the build is tagged.
-6. Before you upload, choose **Validate App** in the Organizer and read what it says about the privacy manifest, and see `APP_STORE_DECLARATIONS.md`, section 5. If you get an email with "ITMS-" warnings, forward me the text. The encryption key is a separate open question (D85, section 6 of the declarations file) and may need to change before your first upload.
+6. Before you upload, choose **Validate App** in the Organizer and read what it says about the privacy manifest, and see `APP_STORE_DECLARATIONS.md`, section 5. If you get an email with "ITMS-" warnings, forward me the text. The encryption key is now YES (D85, decided): on the first upload App Store Connect asks Apple's export compliance questions, answered as in section 6 of the declarations file.
 
 ## Part 4b: iCloud sync needs its schema deployed (TestFlight and App Store builds only)
 
@@ -94,7 +94,7 @@ A build lasts 90 days. Later builds in the same version usually reach existing t
    - **Privacy Policy URL**: `https://anchor.aspens.page/privacy`
    - **Support URL**: `https://anchor.aspens.page/support`
 2. **App Privacy**: choose **No, we do not collect data from this app**. The reasoning for each way data can leave the app, including the optional iCloud sync and AI tools, is in `APP_STORE_DECLARATIONS.md`, section 4. If you ever add analytics, a crash reporter, a server or a default AI provider, this answer changes.
-3. **Age Rating**: answer the questionnaire as in `APP_STORE_DECLARATIONS.md`, section 3, which also covers the new Shared Location and Dating and Relationships questions every app has to answer by 12 Jan 2027. The Recovery counters can reference substance use, so answer those questions honestly too (see `RECOVERY_V2.md`). Read the rating Apple calculates, and raise it if you want a higher one.
+3. **Age Rating**: answer the questionnaire as in `APP_STORE_DECLARATIONS.md`, section 3, which also covers the new Shared Location and Dating and Relationships questions every app has to answer by 12 Jan 2027. The Recovery counters can reference substance use, so answer those questions honestly too (see `RECOVERY_V2.md`). Read the rating Apple calculates, and if it is lower than 13+, set it to 13+ (decided, D87).
 4. **Category**: Health & Fitness (primary). Avoid "Medical", which draws stricter review.
 5. **Export compliance** is asked on upload or with the build: answer it as decided in D85 (`APP_STORE_DECLARATIONS.md`, section 6).
 6. **Price**: Free. **Availability**: all countries is fine now that crisis numbers are region aware. Leave Mac (Designed for iPad) availability on if you want it.
@@ -118,7 +118,7 @@ Once real users have data, **every SwiftData model change must be migration-safe
 - App group in code is now `group.page.aspens.anchor` (was the old `com.sorren` one, which would have left the widget empty). URL scheme name tidied.
 - Added Icon Composer icon `Anchor/AppIcon.icon` (terracotta background, sage halo, cream anchor) and removed the old empty icon set.
 - Added `PrivacyInfo.xcprivacy` for the app and the widget, wired into both targets.
-- Added the export-compliance key (`ITSAppUsesNonExemptEncryption = NO`).
+- Added the export-compliance key (`ITSAppUsesNonExemptEncryption`, set to YES in patch RL2 because Anchor uses its own standard encryption, D85).
 - iPad: all four orientations allowed on iPad, and "Mac (Designed for iPad)" turned on.
 - Crisis numbers are region aware (AU, US, CA, UK, IE, NZ, plus a generic fallback with a helpline directory), default to the phone's region, and can be overridden from the card.
 - Journaling Suggestions: added the entitlement and an "Apple's journaling suggestions" picker at the top of the journal suggestions sheet.

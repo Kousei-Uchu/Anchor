@@ -315,7 +315,7 @@ private struct RecoverySavingsTab: View {
             Anchor.Card {
                 VStack(alignment: .leading, spacing: 10) {
                     Anchor.SectionHeader(icon: "banknote.fill", title: "Money not spent", tint: Anchor.Theme.sage)
-                    Text("If this costs money, add a rough amount and Anchor will keep a running estimate of what you haven't spent. It never leaves your phone.")
+                    Text("If this costs money, add a rough amount and Anchor will keep a running estimate of what you haven't spent. It stays on your phone unless you switch on iCloud sync.")
                         .font(.subheadline).foregroundStyle(.secondary)
                     Button(action: onEdit) {
                         Label("Set up savings", systemImage: "gearshape")

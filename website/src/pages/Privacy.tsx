@@ -7,7 +7,7 @@ export default function Privacy() {
     <Page route="/privacy" title="Privacy Policy" meta="Effective 10 November 2026">
       <div className="panel">
         <p>
-          <strong>The short version.</strong> Anchor keeps what you put into it on your own device. There are no accounts, no servers that receive your data, no analytics, no advertising, and no tracking. I (the developer) cannot see anything you write or save in the app.
+          <strong>The short version.</strong> Anchor keeps what you put into it on your own device, and in your own private iCloud only if you switch on sync. There are no accounts, no servers that receive your data, no analytics, no advertising, and no tracking. I (the developer) cannot see anything you write or save in the app.
         </p>
       </div>
 

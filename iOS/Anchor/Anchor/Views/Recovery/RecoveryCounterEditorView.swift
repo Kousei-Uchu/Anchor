@@ -99,7 +99,7 @@ struct RecoveryCounterEditorView: View {
             } header: {
                 Text("Savings")
             } footer: {
-                Text("A simple estimate of what you haven't spent. It never leaves your phone.")
+                Text("A simple estimate of what you haven't spent. It stays on your phone unless you switch on iCloud sync.")
             }
             .id(Focus.savings)
 

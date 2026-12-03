@@ -13,8 +13,8 @@ export const ABOUT_PURPOSE = "Anchor is a private place for your safety plan, yo
 
 export const ABOUT_PRINCIPLES: string[] = [
   "No scores and no streak pressure. Anchor does not grade how you are doing.",
-  "Local first. What you write stays on your phone, with no account, no ads and no tracking.",
-  "Nothing is shared unless you share it. Messages and exports go only where you send them.",
+  "Local first. What you write stays on your phone, with no account, no ads and no tracking. iCloud sync is off until you switch it on.",
+  "Nothing is shared unless you choose to share it. Messages and exports go only where you send them, and iCloud sync runs only if you switch it on.",
 ];
 
 export const ABOUT_LICENCES = "Anchor is built with Apple's own frameworks and has no third-party fonts. Finding who is speaking uses the FluidAudio code (Apache License 2.0) from Fluid Inference, and speaker-separation models that Fluid Inference converted to Core ML from pyannote's speaker-diarization-community-1, with parts from WeSpeaker and BUT Speech@FIT, licensed under CC-BY-4.0 (creativecommons.org/licenses/by/4.0). The models are modified conversions. They run on your phone and nothing is sent anywhere.";

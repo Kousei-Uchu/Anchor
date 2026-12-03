@@ -920,7 +920,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Anchor/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Anchor;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Anchor can suggest recently played music as journal context, if you choose to look.";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Anchor can suggest calendar events from the day you're journaling about, if you choose to look.";
@@ -1105,7 +1105,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Anchor/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Anchor;
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Anchor can suggest recently played music as journal context, if you choose to look.";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Anchor can suggest calendar events from the day you're journaling about, if you choose to look.";

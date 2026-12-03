@@ -11,10 +11,7 @@
 
 **Things to read and answer**
 
-- D85: the encryption export question. The project says the app uses no non-exempt encryption, and I do not think that is right for an app that encrypts its own data. Facts and options are in `docs/APP_STORE_DECLARATIONS.md`, section 6. Needed before the first upload.
 - D86: keep iCloud sync in the first release, given Apple's rule on health information in iCloud, or ship without it first. Section 7 of the same file. Needed before you deploy the CloudKit schema.
-- D87: after answering the age rating questionnaire, read the rating Apple calculates and say whether to raise it to 13+. The new Shared Location and Dating and Relationships questions are due by 12 Jan 2027.
-- D88: leave "What you write stays on your phone" as the short line, or add the iCloud sync caveat everywhere.
 - D72: before a TestFlight or App Store build, deploy the CloudKit schema to Production. The steps are in `docs/RELEASE_GUIDE.md`, Part 4b. Builds you run from Xcode do not need it.
 
 **Things only you can try**

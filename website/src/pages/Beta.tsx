@@ -19,7 +19,7 @@ export default function Beta() {
       <h2>Before you join</h2>
       <ul>
         <li>It is an early build. Parts of it will change, and some will have rough edges.</li>
-        <li>Your data stays on your phone, so I cannot see it or get it back for you. Make a backup from Settings, then Your data, now and then.</li>
+        <li>Your data stays on your phone unless you switch on iCloud sync, and either way I cannot see it or get it back for you. Make a backup from Settings, then Your data, now and then.</li>
         <li>Please do not rely on it as your only safety plan, and please do not email me private content from it.</li>
         <li>Anchor is not a medical device and not an emergency service. If you are in danger, call your local emergency number or a crisis line.</li>
         <li>You need TestFlight, Apple&rsquo;s free app for trying apps before release.</li>

@@ -427,7 +427,7 @@ extension Guide {
             whatItIs: "One counter, with everything that goes with it.",
             howToUse: "The screen has Summary, Savings, Calendar, Urges, Reasons and Today. Today holds the daily pledge and an evening review with a few optional words. Urges lets you log a hard moment and say how strong it was, then ride it out if you want to. When you reach a milestone you can tick Noted, or tell someone, and you can change the message before it sends. If it costs money, Savings keeps a rough running estimate of what you have not spent. Streak history shows your start dates and, when you start again, you can note how many times it happened that day.",
             tips: [
-                "Everything stays on your phone.",
+                "Everything stays on your phone unless you switch on iCloud sync.",
                 "Starting again is part of the record, not a mark against you.",
                 "Before tracking is a number only you see, for your own reference."
             ]
@@ -470,7 +470,7 @@ extension Guide {
             whatItIs: "Things from the day of the entry that you can add to the page: the night's sleep, Apple's own suggestions, calendar events, photos and songs you played recently.",
             howToUse: "Browse suggestions opens Apple's picker, where you choose what to share with Anchor. Below it are the events and photos from that day and your recently played songs. Tap one to add it to the page as a block, and this screen closes. Each of those three has its own button, and Anchor asks for that access only when you tap it. If it was allowed before, it just shows. If you say no, that part stays empty and the rest still works.",
             tips: [
-                "Nothing is added until you tap it, and nothing leaves your phone.",
+                "Nothing is added until you tap it. It stays on your phone unless you switch on iCloud sync.",
                 "Sleep is first: tap the night for that day to add it, or Write down how you slept if there is none yet. Earlier nights are listed under it.",
                 "A photo you add is copied into Anchor and kept with the entry.",
                 "You can change what Anchor may see later, in the phone's own Settings under Anchor."

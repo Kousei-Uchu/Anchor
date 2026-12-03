@@ -12,7 +12,7 @@ I am not a lawyer. Where an answer is a legal call, this file gives the facts an
 | Privacy manifests | Tracking off, nothing collected, three API categories declared in the app | RL1 and `scripts/check-privacy-manifest.mjs` | Run Validate on your archive (section 5) |
 | Age rating | Answer the questionnaire as in section 3 | Section 3 | Check each answer against the live wording |
 | New age rating descriptors | Shared Location: no. Dating and Relationships: no | No location code, no dating features | Answer by 12 Jan 2027 at the latest |
-| Export compliance | Open: the project says NO, and I think that is probably wrong | Section 6 | D85 |
+| Export compliance | Decided: YES, answer Apple's questionnaire on upload | Section 6 | D85 |
 | Health data and iCloud | Open: App Review could read its rule on iCloud broadly | Section 7 | D86 |
 | Copyright | 2026 Kousei Uchu | D80 | Nothing |
 | Third-party licence text for `ambient.wav` and `ambient.mp3` | Still open in `REMAINING.md` | | Send the text, or replace the files |
@@ -62,6 +62,8 @@ My reading, from the code. The form's own wording decides, so read each question
 
 I will not guess the rating Apple computes. After you answer, read what it shows. Apple lets you set a higher rating than it calculates and never a lower one; a higher one is a fair choice for an app whose subject is distress, and I would take 13+ over a lower one. That is a choice about the audience, not a rule.
 
+Decided 3 Dec 2026 (D87): 13+. Answer the questionnaire above honestly, read the rating Apple calculates, and if it shows lower than 13+, set the rating to 13+ on that screen before you submit.
+
 ## 4. App Privacy (the nutrition label)
 
 **Answer: No, we do not collect data from this app.** Nothing else to fill in, and no data types to select.
@@ -102,21 +104,11 @@ Before you submit, once, on your Mac:
 2. In the Organizer, right-click the archive and choose Generate Privacy Report (check: Apple moves menu items). It combines every manifest in the build. Check it says no tracking and no collected data, and see whether it lists disk space.
 3. If you get an ITMS-91053 email after upload, forward it to me. It names the category that is missing.
 
-## 6. Export compliance (open, D85)
+## 6. Export compliance (decided, D85)
 
-The project has `ITSAppUsesNonExemptEncryption = NO`, which tells Apple the app uses no encryption, or only kinds that are exempt from the paperwork. I do not think that matches what Anchor does.
+Decided 3 Dec 2026: option B. The project now has `ITSAppUsesNonExemptEncryption = YES`, because Anchor uses standard encryption of its own on top of Apple's: AES-256-GCM through CryptoKit for encrypted backups (`DataControlView.swift`), for password-protected web exports (`BridgeExportView.swift`, PBKDF2-SHA256 with 600,000 rounds) and for Lock my data and sync, with PBKDF2 through CommonCrypto. All of these are standard algorithms. None is proprietary. Using Apple's own HTTPS through `URLSession` is the exempt kind and is not the reason for YES.
 
-What the code does: AES-256-GCM through CryptoKit for encrypted backups (`DataControlView.swift`), for password-protected web exports (`BridgeExportView.swift`, PBKDF2-SHA256 with 600,000 rounds) and for Lock my data and sync, with PBKDF2 through CommonCrypto. All of these are standard algorithms. None is proprietary.
-
-What Apple says: its help pages list apps that use standard encryption algorithms in addition to the encryption in Apple's own operating system as needing an export compliance determination, and say that you carry the responsibility for claiming an exemption correctly. Using Apple's own HTTPS through `URLSession` is the exempt kind. Anchor's own encryption of its own data is not the same thing.
-
-Options:
-
-- **A. Leave it as NO.** Only if you have decided, as the exporter, that Anchor's use is exempt. I cannot tell you it is.
-- **B. Change it to YES (or remove the key), and answer Apple's questions.** App Store Connect asks a short questionnaire on the first upload: whether the algorithms are standard, whether any are proprietary, and whether the app is available in France. Apple's page says what to upload for each answer, and if you give Apple documentation the separate year-end report is not needed. This is the one that matches Apple's own examples, and it is the one I would choose.
-- **C. Ask someone qualified** (an export lawyer, or the BIS help line) before you choose.
-
-Nothing in the project changes until you answer, because B changes what every upload asks.
+What App Store Connect asks on the first upload (and the answers that match the code): the app uses encryption (yes); the algorithms are standard, not proprietary (standard); the app is available in France (your choice at Availability; it is fine to leave it on). Apple's page says what to upload for each answer, and if you give Apple documentation the separate year-end report is not needed. Read each question as Apple words it that day, since this is a legal answer you make as the exporter, and I am not a lawyer. If you want it checked first, an export lawyer or the BIS help line can do that.
 
 ## 7. Health data and iCloud (open, D86)
 
@@ -178,7 +170,7 @@ A TestFlight build lasts 90 days. Later builds in the same version usually go to
 
 Do these in order. Everything that needs only the code is done.
 
-1. Answer D85 (encryption) and D86 (Health data and iCloud).
+1. Answer D86 (Health data and iCloud). D85 (encryption: YES) and D87 (age rating: 13+) are decided.
 2. Send the licence text for the two ambient sound files, or replace them (`REMAINING.md`).
 3. Read the privacy page and open its links (D28 says this was done on 9 Nov; read it again, because AB3, 47 and 48 changed pages since).
 4. Deploy the CloudKit schema to Production (`RELEASE_GUIDE.md`, Part 4b), if D86 is A.

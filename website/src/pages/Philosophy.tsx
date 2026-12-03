@@ -38,7 +38,7 @@ export default function Philosophy() {
 
       <h2>Local first</h2>
       <p>
-        There is no account, no server that receives your data, no advertising and no tracking. What you put in stays on your phone. The <Link to="/privacy">privacy policy</Link> lists every permission Anchor can ask for and what each one is used for.
+        There is no account, no server that receives your data, no advertising and no tracking. What you put in stays on your phone, and goes to your own private iCloud only if you switch on sync. The <Link to="/privacy">privacy policy</Link> lists every permission Anchor can ask for and what each one is used for.
       </p>
 
       <h2>Who it is for</h2>
