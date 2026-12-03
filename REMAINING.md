@@ -1,6 +1,6 @@
 # Anchor: what is left
 
-*Only what is still to do. When something is finished, confirmed or answered, it is deleted from this file in the same patch, never moved to a done list. Finished work is in the Progress table of `ANCHOR_PATCH_PLAN.md` and in `docs/PLAN_CHANGELOG.md`. Last updated: 11 Nov 2026, after LIC1.*
+*Only what is still to do. When something is finished, confirmed or answered, it is deleted from this file in the same patch, never moved to a done list. Finished work is in the Progress table of `ANCHOR_PATCH_PLAN.md` and in `docs/PLAN_CHANGELOG.md`. Last updated: 3 Dec 2026, after RL1.*
 
 ## 1. Waiting on you
 
@@ -11,10 +11,15 @@
 
 **Things to read and answer**
 
+- D85: the encryption export question. The project says the app uses no non-exempt encryption, and I do not think that is right for an app that encrypts its own data. Facts and options are in `docs/APP_STORE_DECLARATIONS.md`, section 6. Needed before the first upload.
+- D86: keep iCloud sync in the first release, given Apple's rule on health information in iCloud, or ship without it first. Section 7 of the same file. Needed before you deploy the CloudKit schema.
+- D87: after answering the age rating questionnaire, read the rating Apple calculates and say whether to raise it to 13+. The new Shared Location and Dating and Relationships questions are due by 12 Jan 2027.
+- D88: leave "What you write stays on your phone" as the short line, or add the iCloud sync caveat everywhere.
 - D72: before a TestFlight or App Store build, deploy the CloudKit schema to Production. The steps are in `docs/RELEASE_GUIDE.md`, Part 4b. Builds you run from Xcode do not need it.
 
 **Things only you can try**
 
+- RL1: on your Mac, `bash scripts/check-all.sh`, then Archive, Validate App and Generate Privacy Report (`docs/APP_STORE_DECLARATIONS.md`, section 5). Forward me any warning that mentions a privacy manifest, a required reason API or ITMS-91053.
 - D29a: try the Apple Health sleep cleanup on a real device (a review run never touches Health). The Apple Health checklist is in `docs/SLEEP.md`.
 - D28: read the privacy page and open its links, before a TestFlight build.
 - VN4a2 to VN4c2 (who is speaking): these are pushed, and Xcode has already fetched the FluidAudio package and its `Package.resolved` is committed. None of them has a build confirmed yet, so first build and say whether it compiles. They need a normal test build, not the review run (it has no real recordings and keeps these off). Settings, Journal, switch on Dictate in the Journal, Keep a voice note while dictating and Find who is speaking, keep a voice note with two or more voices on a Journal page, then open its three dots. Find who is speaking: tell me what it shows, how long it took, and whether the people are told apart (a voice note with one voice should show one person). Replay and tap who is speaking: check the taps give the same screen. Add to this page should add a labelled paragraph after the voice note and leave your words alone. Suggest who is speaking (VN4c2) needs AI tools on and Ollama on your Mac, because this phone has no Apple Intelligence. The VN4 and VN4c review stops say the same in full.

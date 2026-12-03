@@ -7,7 +7,7 @@ Anchor
 Your private safety & support
 
 ## Promotional text (170 max)
-Your safety plan, supports and journal in one private place, on your device only.
+Your safety plan, supports and journal in one private place. It stays on your device unless you turn on iCloud sync.
 
 ## Keywords (100 max, comma separated, no spaces after commas)
 safety plan,journal,check-in,grounding,coping,wellbeing,reminders,widget,private,offline,crisis
@@ -36,15 +36,31 @@ RECOVERY
 Optional day counters for something you are stepping away from, with reasons you write yourself, a daily pledge and a timer for riding out an urge. No accounts, no community, and nothing is scored or compared.
 
 PRIVATE BY DESIGN
-No account. No ads. No tracking. Your data stays on your device, protected with an optional Face ID lock, and you can make an encrypted backup with a password you choose. Lock screen and home screen widgets give you a call shortcut without opening the app.
+No account. No ads. No tracking. Your data stays on your device unless you choose to turn on iCloud sync, which locks it first and uses only your own iCloud. It is protected with an optional Face ID lock, and you can make an encrypted backup with a password you choose. Optional tools that use AI are off until you switch them on, and ask before every use. Lock screen and home screen widgets give you a call shortcut without opening the app.
 
 Anchor is a personal organisation tool. It is not a medical device, does not give medical advice, and cannot contact anyone or emergency services for you. If you are in immediate danger, call your local emergency number.
 
 ## What's New (version 1.0)
 First release.
 
-## TestFlight "What to test"
-Thanks for testing Anchor. Please try: setting up contacts and a safety plan, adding the lock screen widget and tapping it, creating a trigger window and checking the notification arrives, writing a journal entry, trying the journal suggestions, adding a task, logging a night of sleep, making an export for someone and an encrypted backup, changing the crisis region on the Now tab, and using it on iPad if you have one. Tell me anything confusing, broken, or unsettling.
+## TestFlight beta description (4000 max)
+Anchor is a private safety plan, contacts and journal app for iPhone and iPad. It keeps the things you need on hard days in one calm place: a safety plan in your own words, your trusted contacts one tap away, trigger windows and gentle reminders, a check-in, a journal, tasks and routines, a sleep journal, and optional Recovery counters.
+
+There is no account, no ads and no tracking, and the developer cannot see what you write. It stays on your device unless you turn on iCloud sync, an export or a backup yourself. This is an early build. Things will change, and some of it will be rough.
+
+## TestFlight feedback email
+anchor@aspens.page
+
+## TestFlight "What to test" (4000 max)
+Thanks for trying Anchor. It is an early build, so please use it the way you would if it were finished and tell me what gets in the way.
+
+Good places to start: set up a safety plan and a couple of contacts, add the lock screen widget and tap it, make a trigger window and check its reminder arrives, write a Journal entry, add a task, log a night of sleep, make an export for someone and an encrypted backup, change the crisis region on the Now tab, and try it on iPad if you have one.
+
+Some things are optional and off until you switch them on: Lock my data and Safety copy (Settings, Your data and help), iCloud sync between two of your own devices, Dictate in the Journal, and the AI tools. If you try any of them, make a safety copy first.
+
+Please do not keep anything in this build that you could not afford to lose yet.
+
+Tell me about anything confusing, broken, slow or unsettling, with TestFlight's Send Beta Feedback or by email to anchor@aspens.page. Please do not email private journal content.
 
 ## App Review notes
 Anchor is a fully on-device personal planning and journaling app. There are no accounts, no login, and the app does not talk to any developer server, so no demo account is needed.
@@ -63,6 +79,10 @@ Dictate in the Journal (Settings, Journal) is off unless the user switches it on
 
 iCloud sync (Settings, iCloud sync) is off unless the user switches it on, and it starts only once every field that holds their words is locked on the phone. It uses the user's own private iCloud database (CloudKit) and key-value store, only between their own devices, and the developer has no access to it. What is sent is locked first; the data key never leaves the phone (a second device asks for the recovery key, typed or scanned from a QR code on the first), and the small recovery file put in iCloud is sealed under that key. Voice notes and Journal photos are a separate switch and only locked files are sent. Nights read from Apple Health are not sent. App Privacy answers: no data is collected by the developer; the sync data is encrypted before it leaves the device and is not linked to an identity the developer holds.
 
+Health data and iCloud. Apple Health sleep data is read on the phone only after the user taps Connect, is never sent anywhere, is not included in iCloud sync (nights from Health are removed from Anchor when sync is switched on, and Anchor stops bringing them in while it is on), and is not used for advertising or shared with anyone. What does sync, if the user switches it on, is only what the person typed, locked on the phone first with a key that never leaves it, into the person's own private iCloud, which the developer cannot read. Guideline 5.1.3 says apps may not store personal health information in iCloud; our reading is that this means data from Apple Health, which Anchor never stores there, and if App Review reads it more widely, please say so and the sync switch can be removed from the release.
+
+Anchor links to crisis lines for the user's region, tells the user plainly that it is not a medical device or an emergency service, and cannot contact anyone for them.
+
 Showcase mode (Settings, Your data and help) runs the app on made-up content held only in memory, for showing it to someone, and the user's own data is not opened while it is on.
 
 ## Support URL
@@ -72,4 +92,4 @@ https://anchor.aspens.page/support
 https://anchor.aspens.page/privacy
 
 ## Copyright
-2026 YOUR NAME
+2026 Kousei Uchu

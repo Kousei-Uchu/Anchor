@@ -22,7 +22,7 @@ A private safety plan, contacts and journal app for iPhone and iPad, in SwiftUI 
 | Privacy and support pages, website | `website/` (Vite and React); the privacy page is `src/pages/Privacy.tsx` |
 | Promo video | `remotion-project/` |
 | Screenshots, checks, backup tools | `scripts/` |
-| Release steps and App Store text | `docs/RELEASE_GUIDE.md`, `docs/APP_STORE_COPY.md` |
+| Release steps, App Store text and every App Store Connect answer | `docs/RELEASE_GUIDE.md`, `docs/APP_STORE_COPY.md`, `docs/APP_STORE_DECLARATIONS.md` |
 | Feature notes | `docs/` (`SLEEP.md`, `SHOWCASE.md`, `ENCRYPTION.md`, `EXPORT.md`, `OPTIONAL_FEATURES.md`, `BACKUP.md`, `RECOVERY_V2.md`, `REVIEW.md`, `SCREENSHOTS.md`) |
 | Decisions in plain words | `docs/DECISIONS_EXPLAINED.md` |
 

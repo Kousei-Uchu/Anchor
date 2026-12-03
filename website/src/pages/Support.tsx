@@ -39,7 +39,7 @@ export default function Support() {
         No. iOS does not allow apps to send messages silently. Anchor can remind you and open a message ready for you to review and send.
       </Q>
       <Q q="Where is my data, and can I move it to a new phone?">
-        Your data lives only on your device. To move it, go to Settings, then Your data, and choose Make an encrypted backup. It includes photos and voice notes and is locked with a password you choose, so keep that password safe, because I cannot get it back for you. Send the file to the new device and use Import there. Export everything is plain text without photos or voice notes. Device backups may also restore your data if you restore your whole device.
+        Your data lives on your device, and goes anywhere else only when you choose it to: an export or backup you share, or iCloud sync, which is off until you switch it on. To move it to a new phone, go to Settings, then Your data, and choose Make an encrypted backup. It includes photos and voice notes and is locked with a password you choose, so keep that password safe, because I cannot get it back for you. Send the file to the new device and use Import there. Export everything is plain text without photos or voice notes. Device backups may also restore your data if you restore your whole device.
       </Q>
       <Q q="How do I delete everything?">
         Settings, then Your data, then Clear all data. It cannot be undone. You can also delete the app, which removes its data from the device.
@@ -51,7 +51,7 @@ export default function Support() {
         No. A check-in shows the sliders where you left them and nothing is added up. There are no scores, no target hours for sleep and no streak pressure. The <Link to="/philosophy">philosophy</Link> page says more.
       </Q>
       <Q q="Do I need an account?">
-        No. There is no account to make, and what you put in Anchor stays on your phone.
+        No. There is no account to make, and what you put in Anchor stays on your phone unless you switch on iCloud sync.
       </Q>
       <Q q="Can the sleep journal use Apple Health?">
         Yes, if you want it to. Apple Health is optional and sits at the bottom of the Sleep screen, with one switch for bringing nights in and one for saving the nights you type. Nothing is asked of Health until you switch one on, and you can remove what Anchor brought in or saved from the same screen.
